@@ -3,6 +3,10 @@
 Dieses Repo ist der Schnittplatz für Marketing-Videos (Reels, Shorts, TikTok, Ads).
 Claude schneidet, untertitelt, vertont und exportiert per Befehl.
 
+## Rohmaterial
+Clips werden direkt im Chat hochgeladen und landen in `/mnt/project-files/uploads/hearth/` (ohne Dateiendung).
+Claude kopiert sie mit sprechendem Namen nach `input/raw/` (Typ per `ffprobe` prüfen) und arbeitet von dort.
+
 ## Ordner
 - `input/raw/` – Rohclips (Baustelle, Interviews, Vorher/Nachher)
 - `input/broll/` – Zusatzmaterial (Details, Drohne, Werkzeug)
@@ -38,8 +42,12 @@ Claude schneidet, untertitelt, vertont und exportiert per Befehl.
 Safe Zone 9:16: oben 250 px und unten 420 px frei von Text (UI der Apps).
 Export: H.264, 30 fps, AAC 48 kHz, Lautheit −14 LUFS.
 
-## Musik
-- Quelle: Epidemic Sound (Connector). Stimmung zum Inhalt passend, Beat-Drop auf das Vorher/Nachher legen.
+## Musik & Soundeffekte (Epidemic Sound Connector)
+- Suche: `SearchRecordings` (Musik, `vocals: false` unter Sprache) und `SearchSoundEffects` (Whoosh, Bohrer, Pop, Ding).
+- Stimmung nach Videoteil: Problem/Schaden = spannend, ruhig; Ergebnis = uplifting, hopeful. Beat-Drop auf das Vorher/Nachher.
+- Länge anpassen: `EditRecording` mit `targetDurationMs` = Videolänge, dann `DownloadRecordingEdit`.
+- Download: `DownloadRecording` / `DownloadSoundEffect` → nach `assets/music/` bzw. `assets/sfx/`, Track-ID im Projekt-Brief notieren (Lizenznachweis).
+- Keine Low-Quality-Vorschau-MP3s im fertigen Video verwenden.
 - Musik unter Sprache auf ca. −20 dB ducken.
 
 ## Export-Checkliste
