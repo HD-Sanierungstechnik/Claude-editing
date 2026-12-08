@@ -1,0 +1,13 @@
+# Videodateien nicht ins Git (zu groß)
+*.mp4
+*.mov
+*.mkv
+*.m4v
+*.wav
+*.mp3
+*.m4a
+output/*
+!output/.gitkeep
+node_modules/
+__pycache__/
+.venv/
