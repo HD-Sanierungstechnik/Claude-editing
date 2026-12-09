@@ -2,7 +2,14 @@
 // Analyse aus echten Sätzen des Transkripts, ohne die Claude API aufzurufen.
 import type { Analysis, AnalyzeOutput, ExistingItem } from "./ai";
 
+import fs from "node:fs";
+
 export function fakeAnalyze(title: string, text: string, existing: ExistingItem[]): AnalyzeOutput {
+  // Optional: vorbereitete Analyse aus Datei (Prompt-/Pipeline-Tests mit echten Transkripten)
+  if (process.env.STUDIO_FAKE_AI_FILE) {
+    const raw = fs.readFileSync(process.env.STUDIO_FAKE_AI_FILE, "utf8");
+    return { analysis: JSON.parse(raw) as Analysis, raw, inputTokens: 0, outputTokens: 0, model: "fixture" };
+  }
   const sentences = text.split(/(?<=[.!?])\s+/).filter((s) => s.split(" ").length >= 8);
   const pick = (i: number) => sentences[i % Math.max(sentences.length, 1)] ?? text.slice(0, 200);
   const sameTarget = existing.find((e) => e.title === "Speed Ramp mit Keyframes");
