@@ -22,6 +22,29 @@ Claude kopiert sie mit sprechendem Namen nach `input/raw/` (Typ per `ffprobe` pr
 3. Rohschnitt → Untertitel → Musik/SFX → Branding → Export.
 4. Vor dem Export die Checkliste unten durchgehen.
 
+## Werkzeuge (Hybrid: ffmpeg + Remotion)
+Einmalig: `pip install -r requirements.txt` und `cd remotion && npm ci`
+(in der Cloud-Umgebung „claude-editing“ passiert das automatisch).
+
+| Schritt | Befehl |
+|---|---|
+| Uploads übernehmen | `python3 scripts/ingest.py` (oder `ingest.py DATEI name`) |
+| Neues Projekt | `cp -r projects/_vorlage projects/<datum>-<thema>` |
+| Pausen finden (Jump-Cuts) | `python3 scripts/silence.py input/raw/clip.mp4` → Segmente in `edit.json` |
+| Untertitel einzeln | `python3 scripts/transcribe.py VIDEO projects/<p>` |
+| Schneller Entwurf | `python3 scripts/build.py projects/<p> --draft` |
+| Fertiges Video | `python3 scripts/build.py projects/<p>` → `output/<p>_9x16.mp4` |
+| Anderes Format | `python3 scripts/build.py projects/<p> --format 4:5` |
+| Vorlage live ansehen | `cd remotion && npm run studio` |
+
+`build.py` macht: Segmente schneiden + aufs Format bringen (`reframe`: `blur` = unscharfer Hintergrund, `crop` mit `focus`), Fotos mit langsamem Zoom, Musik geduckt unter Sprache, Soundeffekte, Lautheit −14 LUFS, Untertitel (Whisper, Deutsch), dann Remotion: Hook-Text oben, animierte Wort-Untertitel, Endcard mit pulsierendem CTA-Button.
+
+- Steuerdatei: `projects/<p>/edit.json` (Beispiel mit allen Feldern in `projects/_vorlage/`).
+- Untertitel landen in `projects/<p>/words.json`. Fehler dort von Hand korrigieren, danach wird nicht neu erkannt (`--retranscribe` erzwingt es).
+- `highlight`: Wörter, die gelb erscheinen (Zahlen automatisch). Gut für Schmerz- und Nutzenwörter.
+- Marke: `assets/brand/brand.json` (Farben, Logo-Pfad z. B. `assets/brand/logo.png`).
+- Nach dem Rendern Kontaktbogen prüfen: `ffmpeg -i output/X.mp4 -vf "fps=1,scale=270:-1,tile=6x3" -frames:v 1 check.png`
+
 ## Psychologie-Regeln (Pflicht)
 - **Hook in 0–1,5 s**: stärkstes Bild zuerst (Schaden, Ergebnis, Überraschung), nie Logo-Intro.
   Hook-Text als Frage oder Spannung: „Das fand der Kunde hinter seiner Tapete…"
@@ -40,7 +63,7 @@ Claude kopiert sie mit sprechendem Namen nach `input/raw/` (Typ per `ffprobe` pr
 | YouTube / Website | 16:9 | 1920×1080 | frei |
 
 Safe Zone 9:16: oben 250 px und unten 420 px frei von Text (UI der Apps).
-Export: H.264, 30 fps, AAC 48 kHz, Lautheit −14 LUFS.
+Export: H.264, 30 fps, AAC 48 kHz, Lautheit −14 LUFS (bei sehr spitzem Ton bis −15, damit True Peak ≤ −1,5 dB bleibt).
 
 ## Musik & Soundeffekte (Epidemic Sound Connector)
 - Suche: `SearchRecordings` (Musik, `vocals: false` unter Sprache) und `SearchSoundEffects` (Whoosh, Bohrer, Pop, Ding).

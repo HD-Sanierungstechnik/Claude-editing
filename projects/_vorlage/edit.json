@@ -1,0 +1,19 @@
+{
+  "format": "9:16",
+  "reframe": "blur",
+  "segments": [
+    {"src": "input/raw/schaden.mp4", "in": 4.2, "out": 6.0, "_warum": "HOOK: stärkstes Schadensbild zuerst"},
+    {"src": "input/raw/interview.mp4", "in": 12.0, "out": 18.5, "reframe": "crop", "focus": [0.5, 0.3]},
+    {"src": "input/raw/vorher.jpg", "duration": 1.5},
+    {"src": "input/raw/nachher.jpg", "duration": 2.0, "_warum": "Auflösung, auf Beat-Drop"}
+  ],
+  "music": {"file": "assets/music/track.mp3", "start": 0, "volume": 0.35, "duck": true, "_epidemicId": ""},
+  "sfx": [
+    {"file": "assets/sfx/whoosh.mp3", "at": 8.3, "volume": 0.8}
+  ],
+  "hook": {"text": "Was steckt hinter dieser Wand?", "durationSec": 2.5},
+  "highlight": ["schimmel", "feuchtigkeit", "trocken"],
+  "captions": {"enabled": true, "wordsPerChunk": 3},
+  "cta": {"title": "Kostenlose Schadensanalyse", "subtitle": "Link in Bio", "durationSec": 3},
+  "whisperModel": "small"
+}

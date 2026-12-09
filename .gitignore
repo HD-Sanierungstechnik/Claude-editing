@@ -11,3 +11,14 @@ output/*
 node_modules/
 __pycache__/
 .venv/
+*.png
+*.jpg
+*.jpeg
+*.heic
+*.webp
+!assets/brand/*.png
+!assets/brand/*.svg
+projects/*/build/
+remotion/public/jobs/
+remotion/public/brand/
+projects/test-*/
