@@ -55,11 +55,11 @@ export const Captions: React.FC<ReelProps & {hideBeforeSec: number}> = ({
           width: 960,
           textAlign: 'center',
           fontFamily: HEAVY,
-          fontSize: 92,
+          fontSize: captions.fontSize ?? 92,
           lineHeight: 1.08,
           textTransform: 'uppercase',
           color: brand.textColor,
-          WebkitTextStroke: '14px #000',
+          WebkitTextStroke: `${Math.round((captions.fontSize ?? 92) * 0.15)}px #000`,
           paintOrder: 'stroke fill',
           textShadow: '0 8px 24px rgba(0,0,0,0.6)',
         }}

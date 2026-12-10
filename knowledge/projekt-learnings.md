@@ -1,0 +1,11 @@
+# Projekt-Learnings
+
+## 2026-12-10 – Studio-Demo (Testvideo, synthetisches Material)
+- Ausgangsmaterial war ein Pipeline-Testclip (Testbilder mit eingebranntem Text, kein echter Ton) → Untertitel/Hook aus, Originalton auf 0.
+- **Einstiegspunkte genau prüfen:** Text im Material wechselt nicht exakt auf dem Szenenwechsel; erster Durchgang zeigte „SCHIMMEL ÜBERALL“ noch im Folgeclip. Kontaktbogen mit 4 Bildern/s (QC) deckt das auf.
+- **Endcard-Durchscheinen:** 90 % Markenfarbe reichte nicht, das letzte Bild war lesbar. Lösung: Backdrop-Blur + 93 %.
+- **Push-in auf Text:** Zoom > 1,1 schneidet Textzeilen am Rand an → bei Text im Bild höchstens 1,08–1,12, QC-Kontaktbogen prüfen.
+- **Rampe in einen Flash** verschluckt den Inhalt der Rampe; wichtige Info vor die Rampe legen.
+- **Musik-Drop exakt:** Drop = `at` der Flash-Transition aus `build/timeline_*.json`, Musikbett mit `soundkit.py bed --drop <at>` erzeugen.
+- Synth-Musikbett: Hall-Impulsantwort normieren, sonst Rauschteppich; Spannungsteil ~6 dB leiser als Drop.
+- Renderzeit 1080p, 11 s, drei Formate: ~6 min (Zeitlupe mit Zwischenbildern + Zoom auf doppelter Auflösung kosten am meisten).

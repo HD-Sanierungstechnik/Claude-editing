@@ -3,6 +3,7 @@ import './fonts';
 import {Captions} from './Captions';
 import {EndCard} from './EndCard';
 import {Hook} from './Hook';
+import {Titles} from './Titles';
 import {ReelProps} from './types';
 
 export const Reel: React.FC<ReelProps> = (props) => {
@@ -17,9 +18,16 @@ export const Reel: React.FC<ReelProps> = (props) => {
       <Sequence durationInFrames={ctaStart} layout="none">
         <Captions {...props} hideBeforeSec={0} />
       </Sequence>
+      <Titles titles={props.titles ?? []} brand={props.brand} />
       {hook ? (
         <Sequence durationInFrames={hookFrames} layout="none">
-          <Hook text={hook.text} brand={props.brand} durationInFrames={hookFrames} />
+          <Hook
+            text={hook.text}
+            brand={props.brand}
+            durationInFrames={hookFrames}
+            top={props.layout?.hookTop}
+            size={props.layout?.hookSize}
+          />
         </Sequence>
       ) : null}
       {cta ? (

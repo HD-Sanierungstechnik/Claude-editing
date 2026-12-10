@@ -14,5 +14,18 @@ export type ReelProps = {
   hook: {text: string; durationSec: number} | null;
   cta: {title: string; subtitle: string; durationSec: number} | null;
   brand: {primary: string; accent: string; textColor: string; logo: string | null; name: string};
-  captions: {wordsPerChunk: number; position: number};
+  captions: {wordsPerChunk: number; position: number; fontSize?: number};
+  /** Layout je Format (von build.py gesetzt) */
+  layout?: {hookTop: number; hookSize: number};
+  /** Kinetische Titel / Bauchbinden: Zeit in Sekunden */
+  titles?: Title[];
+};
+
+export type Title = {
+  text: string;
+  sub?: string;
+  from: number;
+  to: number;
+  /** center = großer Kapiteltitel, lower = Bauchbinde unten links, kicker = kleine Zeile oben */
+  style?: 'center' | 'lower' | 'kicker';
 };
