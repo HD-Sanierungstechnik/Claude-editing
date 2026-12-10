@@ -10,11 +10,13 @@ export const EndCard: React.FC<{title: string; subtitle: string; brand: ReelProp
 }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const dim = interpolate(frame, [0, 8], [0, 0.9], {extrapolateRight: 'clamp'});
+  const dim = interpolate(frame, [0, 10], [0, 0.93], {extrapolateRight: 'clamp'});
   const rise = spring({frame, fps, config: {damping: 14}});
   const pulse = 1 + 0.04 * Math.sin((frame / fps) * Math.PI * 2.2);
   return (
     <AbsoluteFill>
+      {/* Hintergrund weich wegblenden: Unschärfe + Markenfarbe, damit kein Restbild durchscheint */}
+      <AbsoluteFill style={{backdropFilter: `blur(${dim * 40}px)`, WebkitBackdropFilter: `blur(${dim * 40}px)`}} />
       <AbsoluteFill style={{backgroundColor: brand.primary, opacity: dim}} />
       <AbsoluteFill
         style={{
