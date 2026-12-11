@@ -20,3 +20,11 @@ const load = (name: string, file: string) => {
 
 load(HEAVY, 'fonts/InterDisplay-Black.otf');
 load(BOLD, 'fonts/Inter-Bold.otf');
+
+// READCHARGE (E-Book-Dachmarke): Serif für Hook/Titel, Mono für Kicker, Inter SemiBold für Untertitel. Alle OFL.
+export const SERIF = 'RCSerif';
+export const MONO = 'RCMono';
+export const TEXT = 'RCText';
+load(SERIF, 'fonts/Fraunces-SemiBold.woff2');
+load(MONO, 'fonts/JetBrainsMono-Medium.woff2');
+load(TEXT, 'fonts/Inter-SemiBold.woff2');

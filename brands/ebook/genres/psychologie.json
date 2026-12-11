@@ -1,0 +1,80 @@
+{
+ "id": "psychologie",
+ "ressort": "Kopf",
+ "titel": "Psychologie",
+ "stimmung": "Neugier, Aha, leichte Verunsicherung → Verständnis. Warm, nah, dokumentarisch.",
+ "palette": {
+  "bg": "#1E1A17",
+  "ink": "#F2EDE4",
+  "akzent": "#E9B44C",
+  "akzent2": "#7FA7C9",
+  "neutral": "#8A857C"
+ },
+ "look": {
+  "name": "documentary",
+  "strength": 0.45
+ },
+ "correct": {
+  "temp": 0.03,
+  "saturation": 0.9
+ },
+ "typo": {
+  "display": "Fraunces",
+  "zahlen": "JetBrains Mono"
+ },
+ "bildwelt": [
+  "Gesichter im Fensterlicht, Blicke, Gesten",
+  "Alltagssituationen (Supermarkt, Bahn, Gespräch) als Experiment-Rahmen",
+  "Spiegel, Schatten, Doppelbelichtung als Metapher"
+ ],
+ "vermeiden": [
+  "Gehirn-Grafiken in Neonblau",
+  "Clickbait-Diagnosen ('Du bist Narzisst')"
+ ],
+ "musik": {
+  "stimmung": "nachdenklich, Piano/Strings, leicht mysteriös",
+  "bpm": [
+   70,
+   95
+  ],
+  "suche": [
+   "curious minimal piano",
+   "mysterious documentary",
+   "thoughtful strings no vocals"
+  ]
+ },
+ "sfx": [
+  "Papierrascheln",
+  "Uhr",
+  "Atmen/Raumton",
+  "weicher Hit"
+ ],
+ "formate": {
+  "D": 0.35,
+  "C": 0.25,
+  "B": 0.2,
+  "E": 0.1,
+  "A": 0.05,
+  "F": 0.05
+ },
+ "hooks": [
+  "Dein Gehirn macht das jeden Tag – und du merkst es nicht.",
+  "Warum du dich an Fehler besser erinnerst als an Erfolge.",
+  "Ein Experiment, das dein Bild von dir ändert:"
+ ],
+ "pflicht": [
+  "Studien korrekt und mit Quelle zitieren, keine Ferndiagnosen",
+  "Keine Heilversprechen"
+ ],
+ "tempo": {
+  "schnitt_s": [
+   2.0,
+   3.0
+  ],
+  "uebergaenge": [
+   "cut",
+   "dissolve",
+   "blur"
+  ]
+ }
+}

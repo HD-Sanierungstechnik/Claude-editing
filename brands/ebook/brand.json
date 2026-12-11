@@ -1,0 +1,48 @@
+{
+  "_info": "Dachmarke der E-Books. Konstante Anker: gelten für JEDES Buch. Name entschieden 2026-12-11: READCHARGE.",
+  "name": "READCHARGE",
+  "handle": "@readcharge",
+  "template": "readcharge",
+  "claim": "Lies dich auf.",
+  "colors": {
+    "papier": "#F2EDE4",
+    "tinte": "#141414",
+    "signal": "#E5432D",
+    "grau": "#8A857C"
+  },
+  "primary": "#141414",
+  "accent": "#E5432D",
+  "textColor": "#FFFFFF",
+  "logo": null,
+  "fonts": {
+    "display": "Fraunces (OFL) – Titel, Hook, Zitate",
+    "text": "Inter (OFL) – Untertitel, Bauchbinden, UI",
+    "mono": "JetBrains Mono (OFL) – Zahlen, Kicker, Daten"
+  },
+  "anchors": {
+    "ladebalken": "senkrechte Linie in Signalrot, 6 px, links am Bildrand; füllt sich von oben nach unten über die Videolänge (= Fortschritt/Aufladen), steht links neben Hook und Texttafeln",
+    "kicker": "oben links in Mono: READCHARGE · Nº 014 · RESSORT",
+    "unterstreichung": "Schlüsselwort wird live unterstrichen (Stiftstrich), Farbe = Buch-Akzent",
+    "endcard": "Papier-Hintergrund, voller Ladebalken + \"100 % geladen\", Buchcover, ein Satz Nutzen, ein CTA",
+    "soundlogo": "Seite blättert + kurzer Lade-Ton (aufsteigend), 0,8 s, nur auf der Endcard"
+  },
+  "captions": {
+    "font": "text",
+    "wordsPerChunk": 2,
+    "highlight": "Buch-Akzent",
+    "case": "normal (keine Versalien-Untertitel)"
+  },
+  "cta": {
+    "value": "Folge und lies dich jeden Tag auf.",
+    "soft": "Kommentiere KAPITEL – ich schick dir das erste Kapitel.",
+    "direct": "Das ganze Buch: Link in Bio."
+  },
+  "voice": {
+    "standard": "text-first (kein Voiceover)",
+    "storytelling": "feste KI-Markenstimme, lizenziert, gekennzeichnet; kein Gesicht, keine Stimme des Inhabers"
+  },
+  "shop": {
+    "plattform": "Gumroad",
+    "leseprobe": "kostenloses Gumroad-Produkt je Buch (E-Mail-Liste)"
+  }
+}

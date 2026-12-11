@@ -22,3 +22,4 @@ projects/*/build/
 remotion/public/jobs/
 remotion/public/brand/
 projects/test-*/
+brands/*/books/*/videos/*/build/

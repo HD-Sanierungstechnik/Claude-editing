@@ -258,6 +258,9 @@ def build_mix(edit, cut, out, timeline, content_len):
         mix.append("[atmo]")
         k += 1
     sfx = list(edit.get("sfx", []))
+    if edit.get("soundLogo") and edit.get("cta"):
+        # Sound-Logo der Marke genau auf den Start der Endcard (Ende des Inhalts)
+        sfx.append({"file": edit["soundLogo"], "at": content_len, "volume": 0.7})
     if audio.get("transitionSfx", True):
         for tl in timeline[1:]:
             if tl.get("sfx"):
@@ -335,12 +338,26 @@ def layout_for(fmt):
     }[fmt]
 
 
-def render_remotion(proj, edit, fmt, W, H, scale, mixed, words, out, exp, silent):
+def load_brand(edit):
+    """Marke fürs Video: Standard assets/brand/brand.json, überschreibbar per edit.json
+    "brand": "pfad/brand.json" oder {"file": "pfad/brand.json", "accent": "#…", …} (z. B. E-Book-Dachmarke + Ressort-Akzent)."""
+    brand = json.loads((ROOT / "assets" / "brand" / "brand.json").read_text())
+    spec = edit.get("brand")
+    if isinstance(spec, str):
+        spec = {"file": spec}
+    if spec:
+        if spec.get("file"):
+            brand.update(json.loads((ROOT / spec["file"]).read_text()))
+        brand.update({k: v for k, v in spec.items() if k != "file"})
+    return brand
+
+
+def render_remotion(proj, edit, fmt, W, H, scale, mixed, words, out, exp, silent, content_len=None):
     job = REMOTION / "public" / "jobs" / proj.name
     job.mkdir(parents=True, exist_ok=True)
     clip = f"cut_{fmt.replace(':', 'x')}.mp4"
     shutil.copy2(mixed, job / clip)
-    brand = json.loads((ROOT / "assets" / "brand" / "brand.json").read_text())
+    brand = load_brand(edit)
     logo = brand.get("logo")
     if logo:
         (REMOTION / "public" / "brand").mkdir(parents=True, exist_ok=True)
@@ -360,7 +377,16 @@ def render_remotion(proj, edit, fmt, W, H, scale, mixed, words, out, exp, silent
         "captions": {"wordsPerChunk": caps["wordsPerChunk"], "position": caps["position"], "fontSize": caps["fontSize"]},
         "layout": {"hookTop": lay["hookTop"], "hookSize": lay["hookSize"]},
         "titles": edit.get("titles", []),
+        "template": edit.get("template") or brand.get("template") or "default",
+        "kicker": edit.get("kicker"),
+        "underline": edit.get("underline"),
+        "cover": None,
+        "contentSec": content_len,
     }
+    if edit.get("cover"):
+        (REMOTION / "public" / "brand").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / edit["cover"], REMOTION / "public" / "brand" / Path(edit["cover"]).name)
+        props["cover"] = f"brand/{Path(edit['cover']).name}"
     props_file = job / f"props_{fmt.replace(':', 'x')}.json"
     props_file.write_text(json.dumps(props, ensure_ascii=False, indent=1))
     env = dict(os.environ)
@@ -401,7 +427,7 @@ def build_one(proj, edit_all, fmt, a):
     else:
         words = get_words(proj, edit, cut, a.retranscribe)
         out = ROOT / "output" / f"{proj.name}_{tag}.mp4"
-        render_remotion(proj, edit, fmt, W, H, scale, mixed, words, out, exp, silent)
+        render_remotion(proj, edit, fmt, W, H, scale, mixed, words, out, exp, silent, content_len)
     info = probe(out)
     print(f"\n✓ Fertig: {out.relative_to(ROOT)}  ({info['width']}x{info['height']}, {info['duration']:.1f}s)")
     if a.qc:

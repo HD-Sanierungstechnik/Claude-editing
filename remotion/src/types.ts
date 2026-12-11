@@ -13,12 +13,22 @@ export type ReelProps = {
   highlight: string[];
   hook: {text: string; durationSec: number} | null;
   cta: {title: string; subtitle: string; durationSec: number} | null;
-  brand: {primary: string; accent: string; textColor: string; logo: string | null; name: string};
+  brand: {primary: string; accent: string; textColor: string; logo: string | null; name: string; handle?: string; colors?: Record<string, string>};
   captions: {wordsPerChunk: number; position: number; fontSize?: number};
   /** Layout je Format (von build.py gesetzt) */
   layout?: {hookTop: number; hookSize: number};
   /** Kinetische Titel / Bauchbinden: Zeit in Sekunden */
   titles?: Title[];
+  /** 'readcharge' = Vorlage der E-Book-Dachmarke (Ladebalken, Kicker, Serif-Hook, Papier-Endcard) */
+  template?: 'default' | 'readcharge';
+  /** Kicker oben links, z. B. "READCHARGE · Nº 014 · GELD" */
+  kicker?: string | null;
+  /** Wort im Hook, das live unterstrichen wird */
+  underline?: string | null;
+  /** Buchcover für die Endcard (Pfad relativ zu remotion/public) */
+  cover?: string | null;
+  /** Sekunden bis zur Endcard (Ladebalken erreicht dort 100 %) */
+  contentSec?: number;
 };
 
 export type Title = {

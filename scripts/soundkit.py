@@ -1,7 +1,7 @@
 """Eigenes, lizenzfreies Sound-Kit synthetisieren (Fallback, wenn keine Library-Downloads möglich sind).
 
 Nutzung:
-  python3 scripts/soundkit.py sfx                                  # whoosh, impact, riser, tick → assets/sfx/
+  python3 scripts/soundkit.py sfx                                  # whoosh, impact, riser, tick, chargelogo → assets/sfx/
   python3 scripts/soundkit.py bed --len 13 --drop 6.4 --bpm 122 --out assets/music/bed.wav
       Musikbett: Spannung (Puls, Drone, steigender Filter) → Drop auf --drop → warmes, hoffnungsvolles Thema.
 
@@ -122,6 +122,25 @@ def tick(dur=0.12):
     return onepole_lp(rng.standard_normal(len(t)), 7000) * np.exp(-t * 60)
 
 
+def chargelogo(dur=1.1):
+    """READCHARGE Sound-Logo: Seite blättert (zwei weiche Rauschwischer) + aufsteigender Zwei-Ton (laden → voll)."""
+    t = t_(dur)
+    n = len(t)
+    out = np.zeros(n)
+    for at, ln in ((0.0, 0.16), (0.09, 0.2)):
+        k = int(ln * SR)
+        sw = bandsweep(k, 1800, 5200, 1.6) * env_ad(k, 0.35, 2.0) * 0.55
+        i = int(at * SR)
+        out[i:i + k] += sw[: n - i]
+    for at, f, ln in ((0.28, hz(76), 0.5), (0.46, hz(83), 0.64)):
+        k = int(ln * SR)
+        tt = np.arange(k) / SR
+        tone = (np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(2 * np.pi * 2 * f * tt)) * np.exp(-tt * 5.5) * np.minimum(tt / 0.006, 1)
+        i = int(at * SR)
+        out[i:i + k] += tone[: n - i] * 0.5
+    return reverb(out, 1.0, 0.22)
+
+
 def note(freq, dur, kind="pad"):
     t = t_(dur)
     if kind == "pad":  # weiche Fläche: leicht verstimmte Sägezähne, gefiltert
@@ -231,6 +250,7 @@ def main():
         save(d / "impact.wav", impact())
         save(d / "riser.wav", riser())
         save(d / "tick.wav", tick())
+        save(d / "chargelogo.wav", chargelogo())
     else:
         save(ROOT / a.out, bed(a.len, a.drop, a.bpm))
 
