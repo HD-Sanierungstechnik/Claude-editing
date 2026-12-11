@@ -23,7 +23,7 @@ Zwei Ebenen: **einmal pro Buch** (Kampagne) und **einmal pro Video** (Produktion
 | 3 | Skript + 3 Hooks | `brief.md` (Beat-Sheet aus `formate.md`) |
 | 4 | Szenenplan | Tabelle im Brief: Zeit, Bild, Text, Ton, Warum |
 | 5 | Material | Eigenmaterial-Kit → kuratiert Pexels/Unsplash → Typo-Tafeln; `scripts/ingest.py`, `scripts/analyze.py` |
-| 6 | Stimme (falls VO) | Aufnahme des Nutzers per Upload; `voice.clean` |
+| 6 | Stimme (nur C/A) | Standard text-first; sonst feste lizenzierte KI-Markenstimme, gekennzeichnet (kein Gesicht, keine Stimme des Inhabers) |
 | 7 | Musik + SFX | Stimmung aus Genre-Kit; Epidemic Sound (sobald Download freigeschaltet) oder `scripts/soundkit.py` |
 | 8 | Schnitt + Animation | `edit.json` (Segmente, Titel, Übergänge) → `build.py --draft` |
 | 9 | Color Grading | Look aus Genre-Kit, `correct` pro Clip |

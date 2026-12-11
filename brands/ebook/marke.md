@@ -49,5 +49,11 @@ So sieht ein Trading-Video anders aus als ein Psychologie-Video – und trotzdem
 
 ## 7. Offene Entscheidungen für die Freigabe
 1. Name: **Randnotiz** (Empfehlung) · Denkstoff · Kapitel Eins – Handle-Verfügbarkeit prüft der Nutzer auf den Plattformen.
-2. Gesicht/Stimme: gesichtslos mit eigener Stimme (Empfehlung) · mit Gesicht · nur Text + Musik.
-3. Verkaufsweg der E-Books (eigener Shop, Digistore24, Amazon KDP, Gumroad/Stan) – bestimmt Link-Hub und Tracking.
+2. ~~Gesicht/Stimme~~ entschieden 2026-12-11: **kein Gesicht, keine eigene Stimme** → siehe „Stimme im Video“ unten.
+3. ~~Verkaufsweg~~ entschieden 2026-12-11: **Gumroad** → siehe `strategie.md` §6.
+
+## Stimme im Video (Entscheidung 2026-12-11)
+- **Standard: Text-first.** Hook, Untertitel und Texttafeln tragen das Video, dazu Musik und Sounddesign. Funktioniert ohne Ton (die meisten schauen stumm) und ist am schnellsten produziert.
+- **Für Storytelling (C) und Cinematic Ads (A): eine feste Markenstimme** per lizenzierter KI-Sprachsynthese (z. B. ElevenLabs mit kommerzieller Lizenz), immer dieselbe Stimme → wird selbst zum Wiedererkennungsmerkmal. Keine Stimme einer realen Person nachbilden.
+- KI-Stimme dort kennzeichnen, wo die Plattform es verlangt (TikTok/Instagram/YouTube-Label für KI-Inhalte).
+- Vertrauen ohne Gesicht entsteht über: Quellenangaben, echte Hände/Orte im Eigenmaterial, Leserstimmen (nur echte), konsequente Serien.

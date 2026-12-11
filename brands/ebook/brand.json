@@ -35,5 +35,13 @@
     "value": "Folge für mehr Randnotizen.",
     "soft": "Kommentiere KAPITEL – ich schick dir das erste Kapitel.",
     "direct": "Das ganze Buch: Link in Bio."
+  },
+  "voice": {
+    "standard": "text-first (kein Voiceover)",
+    "storytelling": "feste KI-Markenstimme, lizenziert, gekennzeichnet; kein Gesicht, keine Stimme des Inhabers"
+  },
+  "shop": {
+    "plattform": "Gumroad",
+    "leseprobe": "kostenloses Gumroad-Produkt je Buch (E-Mail-Liste)"
   }
 }
