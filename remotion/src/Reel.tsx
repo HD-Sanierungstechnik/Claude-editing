@@ -5,7 +5,6 @@ import {EndCard} from './EndCard';
 import {Hook} from './Hook';
 import {Titles} from './Titles';
 import {ChargeBar, Kicker, RcCaptions, RcEndCard, SerifHook} from './ReadCharge';
-import {RcGraphics} from './RcGraphics';
 import {ReelProps} from './types';
 
 export const Reel: React.FC<ReelProps> = (props) => {
@@ -19,13 +18,11 @@ export const Reel: React.FC<ReelProps> = (props) => {
     return (
       <AbsoluteFill style={{backgroundColor: 'black'}}>
         {props.video ? <OffthreadVideo src={staticFile(props.video)} /> : null}
-        <RcGraphics graphics={props.graphics ?? []} brand={props.brand} cover={props.cover} layer="back" />
         <Sequence durationInFrames={ctaStart} layout="none">
           <ChargeBar brand={props.brand} contentSec={contentSec} />
-          {props.kicker ? <Kicker text={props.kicker} holdSec={props.kickerHold ?? undefined} /> : null}
+          {props.kicker ? <Kicker text={props.kicker} /> : null}
           <RcCaptions {...props} />
         </Sequence>
-        <RcGraphics graphics={props.graphics ?? []} brand={props.brand} cover={props.cover} layer="front" />
         <Titles titles={props.titles ?? []} brand={props.brand} serif />
         {hook ? (
           <Sequence durationInFrames={hookFrames} layout="none">
