@@ -30,3 +30,10 @@
 - **Crop-Fokus vertikal:** bei Rückansicht vor heller Wand `focus` y ≈ 0,6 + Zoom 1,1; y = 0,85 schnitt den Kopf ab.
 - **Typo:** bei zentrierten Zeilen `textWrap: 'balance'`, sonst bleibt ein Wort allein in Zeile 2 („entry.“, „you.“).
 - Remotion-Vorlage `template: "noir"` (`remotion/src/Noir.tsx`): Wort-für-Wort-Zeilen aus `titles` (`sub` = Akzentwort, `style: center` = größer), Buch-Reveal (`cta.bookSec`, `cta.line`) und CTA (`cta.subtitle` groß, `cta.offer`), `kicker` = Kennzeichnung oben links.
+
+## 2026-12-11 · TNS Reel „the edge“ v2
+- Ein-Wort-Untertitel: Wörter < 0,2 s („the“, „a“) mit dem Folgewort koppeln, sonst 2-Frame-Blitz. Remotion `interpolate` braucht streng steigende Stützstellen → Mindestlänge 4 Frames.
+- Text mittig auf Luftbildern: Schilder/Logos im Bild prüfen; Abschnitt mit anderem In-Punkt wählen statt Text zu verschieben.
+- KI-Voiceover ohne Hugging Face: Kokoro ONNX von GitHub-Releases; Wortzeiten per DTW gegen einzeln synthetisierte Wörter.
+- three.js in Remotion: Texturen async → nach Laden `advance()` aufrufen, erst dann `continueRender`; Render mit `--gl=swangle`. Nebel mit der Kamera mitziehen, sonst wird das Objekt beim Rückzug dunkel.
+- Epidemic Downloads brauchen Host `audiocdn.epidemicsound.com` in der Netzwerk-Allowlist.

@@ -12,7 +12,7 @@ export type ReelProps = {
   /** Wörter, die farbig hervorgehoben werden (klein geschrieben) */
   highlight: string[];
   hook: {text: string; durationSec: number} | null;
-  cta: {title: string; subtitle: string; durationSec: number; bookSec?: number; line?: string; offer?: string} | null;
+  cta: {title: string; subtitle: string; durationSec: number; bookSec?: number; line?: string; offer?: string; lead?: string; bookVideo?: string; wordAt?: number; offerAt?: number} | null;
   brand: {primary: string; accent: string; textColor: string; logo: string | null; name: string; handle?: string; colors?: Record<string, string>};
   captions: {wordsPerChunk: number; position: number; fontSize?: number};
   /** Layout je Format (von build.py gesetzt) */

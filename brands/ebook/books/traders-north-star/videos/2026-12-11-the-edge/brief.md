@@ -51,3 +51,14 @@ Wissensbasis `knowledge/` (Stand 2026-12-10) genutzt: Musik zuerst/Struktur aus 
 python3 brands/ebook/books/traders-north-star/videos/2026-12-11-the-edge/score.py
 python3 scripts/build.py brands/ebook/books/traders-north-star/videos/2026-12-11-the-edge --qc
 ```
+
+## v2 (2026-12-11, nach Feedback)
+Feedback: Schrift/Textdesign, SFX aus Epidemic, Text vorlesen (Stimme wie Referenz), Buch am Ende wirkte KI-generiert.
+- **Referenzvideo** (Upload 19:19) analysiert: ein Wort pro Einblendung, kleine weiße Sans mittig, harte Schnitte auf die Sprache (~2 Wörter/s), Schwarzbilder mit einem Wort, blaue Nacht-Büros. Ton konnte ich nicht anhören; Stimme nach Beschreibung/Messung nachgebaut (tief, ruhig, männlich).
+- **Schrift:** Inter Display (OFL) Medium 56 px, ein Wort pro Karte, 2-Frame-Weichheit; sehr kurze Wörter werden mit dem Folgewort gekoppelt.
+- **Voiceover:** KI-Stimme Kokoro (Apache 2.0, lokal), Mischung am_onyx 0.6 + am_michael 0.4, Tempo 0.9 (`voice.py`), Wortzeiten per DTW (`align.py`). Keine echte Person.
+- **Musik (Epidemic Sound, Lizenz über Abo):** „Paramount Crowning“ (Rand Aldo, Johan Eriksson), Track 326dd38b-be28-4211-9cb7-94da6961abc2, Edit db543396-96b6-4bd7-972a-9331fd92b050 (35 s).
+- **SFX (Epidemic Sound):** boom-dark-lowhit d106e784…, boom-clean-sub 95c4ca16…, clock-desk-ticking d06de318…, whoosh-dark-tonal 4e6d6da1…, whoosh-soft f040a2a4…, pen-writing 615407c3…, keyboard-typing-fast 9d812f83…, reverse-riser-short fd98cb0b… (volle IDs in `assets/sfx/es/`).
+- **Mix:** `mix.py` (Musik unter Stimme −9 dB geduckt, VO-EQ/Kompressor) → `assets/music/tns-the-edge-mix.wav`.
+- **Buch am Ende:** echte 3D-Produktaufnahme (`remotion/src/BookShot.tsx`, three.js: Paperback mit Seitenblock, Klarlack, Softbox-Licht, Schatten), gerendert mit `--gl=swangle`. Prinzip: Apple-Produktfoto (ein Licht, viel Schwarz, langsame Kamera).
+- QC: 35,6 s, −14,1 LUFS, −1,9 dBTP, 17 Einstellungen, Ø 1,6 s. Schwarzbilder bei 9,0/15,9/26,9 s sind gewollt (Wortkarten, Musikpause, Lichtaufbau Buch).

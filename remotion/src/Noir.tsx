@@ -1,128 +1,96 @@
-import {AbsoluteFill, Easing, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {MONO, SERIF, TEXT} from './fonts';
-import {ReelProps, Title} from './types';
+import {AbsoluteFill, Easing, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {DISPLAY, DISPLAY_R, DISPLAY_SB, MONO} from './fonts';
+import {ReelProps, Word} from './types';
 
-// NOIR – Cinematic-Dark-Luxury-Vorlage (zuerst für THE TRADER'S NORTH STAR, Reel „the edge“).
-// Typo nach Referenz: kleine, zentrierte, kleingeschriebene Zeilen, Wort für Wort, viel Luft.
-// Ende: Buch taucht aus der Nacht auf (Licht-Sweep, Stern-Glint) → CTA „comment TRADING“.
+// NOIR v2 – Cinematic-Dark-Luxury-Vorlage (zuerst für THE TRADER'S NORTH STAR, Reel „the edge“).
+// Typo wie die Referenz: EIN Wort pro Einblendung, exakt auf der Stimme, mittig, klein, ruhig (Inter Display).
+// Ende: Produktaufnahme des Buchs (eigene 3D-Komposition BookShot, als Video) → CTA „Comment TRADING“.
 // Maße für 1080×1920; bei 4K skaliert Remotion mit --scale.
 
-const ease = Easing.bezier(0.16, 1, 0.3, 1);
-const easeIn = Easing.bezier(0.7, 0, 0.84, 0);
+const ease = Easing.bezier(0.25, 0.1, 0.25, 1);
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-const INK = 'rgba(244,242,237,0.96)';
+const WHITE = 'rgba(250,250,248,0.98)';
+const GREY = 'rgba(235,235,232,0.62)';
 
-/** Eine Textzeile: Wörter erscheinen nacheinander (Blur → scharf), verschwinden gemeinsam. */
-const NoirLine: React.FC<{t: Title; accent: string}> = ({t, accent}) => {
+/** Ein Wort, hart geschnitten mit 2-Frame-Weichheit wie in der Referenz. */
+const WordCard: React.FC<{text: string; frames: number; y: number}> = ({text, frames, y}) => {
   const frame = useCurrentFrame();
-  const {fps, height} = useVideoConfig();
-  const len = Math.round((t.to - t.from) * fps);
-  const words = t.text.split(' ');
-  const stagger = Math.max(2, Math.min(4, Math.floor((len * 0.35) / Math.max(words.length, 1))));
-  const out = interpolate(frame, [len - 7, len], [1, 0], {...clamp, easing: easeIn});
-  const outBlur = interpolate(frame, [len - 7, len], [0, 6], clamp);
-  const big = t.style === 'center';
+  const f = Math.max(frames, 4);
+  const fin = Math.min(2, f / 3);
+  const op = interpolate(frame, [0, fin, f - 1, f], [0, 1, 1, 0.0], clamp);
   return (
-    <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center'}}>
-      <div style={{position: 'absolute', top: height * 0.535, width: '78%', textAlign: 'center', fontFamily: TEXT,
-        fontSize: big ? 60 : 50, lineHeight: 1.25, textWrap: 'balance', letterSpacing: '-0.005em', color: INK, opacity: out,
-        filter: `blur(${outBlur}px)`, textShadow: '0 2px 22px rgba(0,0,0,0.75), 0 0 2px rgba(0,0,0,0.4)'}}>
-        {words.map((w, i) => {
-          const f0 = i * stagger;
-          const p = interpolate(frame, [f0, f0 + 9], [0, 1], {...clamp, easing: ease});
-          const key = t.sub && w.replace(/[.,!?']/g, '') === t.sub;
-          return (
-            <span key={i} style={{display: 'inline-block', marginRight: '0.26em', opacity: p,
-              transform: `translateY(${(1 - p) * 10}px)`, filter: `blur(${(1 - p) * 7}px)`,
-              color: key ? accent : undefined}}>
-              {w}
-            </span>
-          );
-        })}
-      </div>
-    </AbsoluteFill>
+    <div style={{position: 'absolute', top: y, left: 0, right: 0, textAlign: 'center', transform: 'translateY(-50%)',
+      fontFamily: DISPLAY, fontSize: 56, letterSpacing: '-0.012em', color: WHITE, opacity: op,
+      textShadow: '0 1px 14px rgba(0,0,0,0.55)'}}>
+      {text}
+    </div>
+  );
+};
+
+/** Wörter aus words.json: jedes steht bis zum nächsten Wort seiner Zeile, das letzte etwas länger. */
+const Words: React.FC<{words: Word[]; endFrom: number; hideFrom: number}> = ({words, endFrom, hideFrom}) => {
+  const {fps, height} = useVideoConfig();
+  // Sehr kurze Wörter ("the", "a") nicht als 2-Frame-Blitz zeigen, sondern mit dem Folgewort koppeln.
+  type LW = Word & {line?: number};
+  const merged: LW[] = [];
+  let carry: LW | null = null;
+  for (let k = 0; k < words.length; k++) {
+    const cur = words[k] as LW;
+    const w2: LW = carry ? {...cur, text: `${carry.text} ${cur.text}`, start: carry.start} : {...cur};
+    carry = null;
+    const nxt = words[k + 1] as LW | undefined;
+    if (nxt && nxt.line === cur.line && nxt.start - w2.start < 0.2 && w2.text.split(' ').length < 2) {
+      carry = w2;
+      continue;
+    }
+    merged.push(w2);
+  }
+  words = merged;
+  return (
+    <>
+      {words.map((w, i) => {
+        const next = words[i + 1];
+        const sameLine = next && (next as Word & {line?: number}).line === (w as Word & {line?: number}).line;
+        let to = sameLine ? next.start : Math.min(w.end + 0.32, next ? next.start - 0.04 : w.end + 0.5);
+        if (w.start < hideFrom && to > hideFrom) to = hideFrom;
+        if (w.start >= hideFrom) return null;
+        const from = Math.round(w.start * fps);
+        const dur = Math.max(3, Math.round(to * fps) - from);
+        const y = w.start >= endFrom ? height * 0.745 : height * 0.5;
+        return (
+          <Sequence key={i} from={from} durationInFrames={dur} layout="none">
+            <WordCard text={w.text} frames={dur} y={y} />
+          </Sequence>
+        );
+      })}
+    </>
   );
 };
 
 /** Dezente Kennzeichnung (Werbung) oben links in der Safe Zone. */
 const AdLabel: React.FC<{text: string}> = ({text}) => (
   <div style={{position: 'absolute', left: 72, top: 262, fontFamily: MONO, fontSize: 22, letterSpacing: '0.16em',
-    color: 'rgba(235,235,230,0.5)', textTransform: 'uppercase'}}>{text}</div>
+    color: 'rgba(235,235,230,0.45)', textTransform: 'uppercase'}}>{text}</div>
 );
 
-/** Buch-Reveal + CTA über dem (eingefrorenen, weichgezeichneten) letzten Bild. */
-const BookEnd: React.FC<{cover: string | null; accent: string; bookFrames: number; title: string; subtitle: string; line?: string; offer?: string}> = (
-  {cover, accent, bookFrames, title, subtitle, line, offer},
+/** CTA unter dem Buch: ruhig, viel Luft, keine Effekte. */
+const Cta: React.FC<{lead: string; word: string; offer: string; accent: string; wordAt: number; offerAt: number}> = (
+  {lead, word, offer, accent, wordAt, offerAt},
 ) => {
   const frame = useCurrentFrame();
-  const {fps, width, height} = useVideoConfig();
-  const veil = interpolate(frame, [0, 14], [0, 1], {...clamp, easing: ease});
-  // Buch: aus der Dunkelheit, langsame Drehung, danach für den CTA nach oben
-  const inP = interpolate(frame, [4, 40], [0, 1], {...clamp, easing: ease});
-  const toCta = interpolate(frame, [bookFrames - 6, bookFrames + 18], [0, 1], {...clamp, easing: Easing.bezier(0.65, 0, 0.35, 1)});
-  const rotY = interpolate(frame, [0, bookFrames + 40], [-22, -6], clamp);
-  const rotX = interpolate(frame, [0, bookFrames + 40], [6, 2], clamp);
-  const coverW = 600;
-  const coverH = coverW * (2480 / 1748);
-  const scale = interpolate(inP, [0, 1], [0.9, 1]) * interpolate(toCta, [0, 1], [1, 0.6]);
-  const cy = interpolate(toCta, [0, 1], [height * 0.43, height * 0.3]);
-  const bright = interpolate(frame, [4, 46], [0.15, 1], {...clamp, easing: ease});
-  // Licht-Sweep einmal über das Cover
-  const sweep = interpolate(frame, [22, 60], [-60, 160], clamp);
-  // Glint am Stern (Position aus dem Cover: 73 % / 22 %)
-  const glint = interpolate(frame, [30, 40, 70], [0, 1, 0.35], clamp) * (1 - toCta * 0.6);
-  const lineOp = interpolate(frame, [34, 48, bookFrames - 8, bookFrames], [0, 1, 1, 0], clamp);
-  const ctaF = frame - bookFrames;
-  const c1 = interpolate(ctaF, [6, 18], [0, 1], {...clamp, easing: ease});
-  const c2 = interpolate(ctaF, [12, 28], [0, 1], {...clamp, easing: ease});
-  const c3 = interpolate(ctaF, [22, 36], [0, 1], {...clamp, easing: ease});
-  const pulse = ctaF > 40 ? 0.5 + 0.5 * Math.sin((ctaF - 40) / 9) : 0;
+  const {fps, height} = useVideoConfig();
+  const a = interpolate(frame, [0, 10], [0, 1], {...clamp, easing: ease});
+  const b = interpolate(frame, [wordAt * fps, wordAt * fps + 12], [0, 1], {...clamp, easing: ease});
+  const c = interpolate(frame, [offerAt * fps, offerAt * fps + 14], [0, 1], {...clamp, easing: ease});
   return (
-    <AbsoluteFill>
-      <AbsoluteFill style={{opacity: veil, backdropFilter: 'blur(26px) brightness(0.55) saturate(0.7)',
-        background: 'radial-gradient(ellipse at 50% 42%, rgba(12,20,24,0.35) 0%, rgba(5,7,10,0.88) 70%)'}} />
-      {cover ? (
-        <div style={{position: 'absolute', left: width / 2 - coverW / 2, top: cy - coverH / 2, width: coverW, height: coverH,
-          perspective: 1600, opacity: inP}}>
-          <div style={{position: 'relative', width: '100%', height: '100%', transformStyle: 'preserve-3d',
-            transform: `scale(${scale}) rotateY(${rotY}deg) rotateX(${rotX}deg)`,
-            boxShadow: `0 70px 120px rgba(0,0,0,0.85), 0 0 90px ${accent}22`, borderRadius: 6, overflow: 'hidden',
-            filter: `brightness(${bright})`}}>
-            <Img src={staticFile(cover)} style={{width: '100%', height: '100%', display: 'block'}} />
-            {/* Buchrücken-Kante + Papierlicht */}
-            <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(0,0,0,0.55) 0%, rgba(255,255,255,0.08) 2.2%, rgba(0,0,0,0) 5%)'}} />
-            <div style={{position: 'absolute', inset: 0, background: `linear-gradient(105deg, rgba(255,255,255,0) ${sweep - 18}%, rgba(255,255,255,0.16) ${sweep}%, rgba(255,255,255,0) ${sweep + 18}%)`}} />
-            <div style={{position: 'absolute', left: '73%', top: '21.9%', width: 0, height: 0}}>
-              <div style={{position: 'absolute', left: -160, top: -160, width: 320, height: 320, borderRadius: '50%', opacity: glint,
-                background: `radial-gradient(circle, rgba(255,255,255,0.85) 0%, ${accent}55 18%, rgba(0,0,0,0) 60%)`, mixBlendMode: 'screen'}} />
-              <div style={{position: 'absolute', left: -260, top: -1.5, width: 520, height: 3, opacity: glint * 0.8,
-                background: 'linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.9), rgba(255,255,255,0))'}} />
-            </div>
-          </div>
-        </div>
-      ) : null}
-      {/* Zeile zum Buch */}
-      <div style={{position: 'absolute', top: height * 0.735, width: '100%', textAlign: 'center', opacity: lineOp}}>
-        <div style={{fontFamily: MONO, fontSize: 24, letterSpacing: '0.32em', color: accent, marginBottom: 22}}>{title}</div>
-        {line ? <div style={{fontFamily: TEXT, fontSize: 44, color: INK, lineHeight: 1.3, padding: '0 150px', textWrap: 'balance'}}>{line}</div> : null}
-      </div>
-      {/* CTA */}
-      <div style={{position: 'absolute', top: height * 0.5, width: '100%', textAlign: 'center'}}>
-        <div style={{fontFamily: TEXT, fontSize: 46, color: 'rgba(244,242,237,0.82)', opacity: c1, transform: `translateY(${(1 - c1) * 14}px)`}}>
-          comment
-        </div>
-        <div style={{fontFamily: SERIF, fontSize: 150, letterSpacing: '0.06em', color: accent, marginTop: 6, opacity: c2,
-          transform: `translateY(${(1 - c2) * 18}px) scale(${1 + pulse * 0.012})`, filter: `blur(${(1 - c2) * 8}px)`,
-          textShadow: `0 0 ${30 + pulse * 26}px ${accent}66`}}>
-          {subtitle}
-        </div>
-        <div style={{width: interpolate(c3, [0, 1], [0, 220]), height: 2, background: accent, opacity: 0.7, margin: '22px auto 30px'}} />
-        <div style={{fontFamily: TEXT, fontSize: 44, color: INK, lineHeight: 1.3, padding: '0 130px', textWrap: 'balance', opacity: c3,
-          transform: `translateY(${(1 - c3) * 12}px)`}}>
-          {offer ?? ''}
-        </div>
-      </div>
-    </AbsoluteFill>
+    <div style={{position: 'absolute', top: height * 0.585, left: 0, right: 0, textAlign: 'center'}}>
+      <div style={{fontFamily: DISPLAY_R, fontSize: 44, color: GREY, opacity: a, transform: `translateY(${(1 - a) * 10}px)`}}>{lead}</div>
+      <div style={{fontFamily: DISPLAY_SB, fontSize: 132, letterSpacing: '0.07em', color: WHITE, marginTop: 4, opacity: b,
+        transform: `translateY(${(1 - b) * 14}px)`}}>{word}</div>
+      <div style={{width: interpolate(b, [0, 1], [0, 96]), height: 3, borderRadius: 2, background: accent, margin: '18px auto 30px'}} />
+      <div style={{fontFamily: DISPLAY_R, fontSize: 40, color: 'rgba(240,240,236,0.78)', lineHeight: 1.35, padding: '0 150px',
+        textWrap: 'balance', opacity: c, transform: `translateY(${(1 - c) * 10}px)`}}>{offer}</div>
+    </div>
   );
 };
 
@@ -131,19 +99,23 @@ export const NoirReel: React.FC<ReelProps> = (props) => {
   const accent = props.brand.accent ?? '#3DDC97';
   const ctaFrames = cta ? Math.round(cta.durationSec * fps) : 0;
   const endStart = durationInFrames - ctaFrames;
-  const bookFrames = Math.round((cta?.bookSec ?? cta?.durationSec ?? 0) * fps * (cta?.bookSec ? 1 : 0.5));
+  const endSec = endStart / fps;
+  const ctaAt = endSec + (cta?.bookSec ?? 0);
   return (
     <AbsoluteFill style={{backgroundColor: 'black'}}>
       {props.video ? <OffthreadVideo src={staticFile(props.video)} /> : null}
-      {(props.titles ?? []).map((t, i) => (
-        <Sequence key={i} from={Math.round(t.from * fps)} durationInFrames={Math.max(1, Math.round((t.to - t.from) * fps))} layout="none">
-          <NoirLine t={t} accent={accent} />
-        </Sequence>
-      ))}
-      {cta ? (
+      {cta?.bookVideo ? (
         <Sequence from={endStart} durationInFrames={ctaFrames} layout="none">
-          <BookEnd cover={props.cover ?? null} accent={accent} bookFrames={bookFrames} title={cta.title} subtitle={cta.subtitle}
-            line={cta.line} offer={cta.offer} />
+          <AbsoluteFill>
+            <OffthreadVideo src={staticFile(cta.bookVideo)} muted />
+          </AbsoluteFill>
+        </Sequence>
+      ) : null}
+      <Words words={props.words} endFrom={endSec} hideFrom={cta ? ctaAt : 1e9} />
+      {cta ? (
+        <Sequence from={Math.round(ctaAt * fps)} durationInFrames={durationInFrames - Math.round(ctaAt * fps)} layout="none">
+          <Cta lead={cta.lead ?? 'Comment'} word={cta.subtitle} offer={cta.offer ?? ''} accent={accent}
+            wordAt={cta.wordAt ?? 0.5} offerAt={cta.offerAt ?? 1.4} />
         </Sequence>
       ) : null}
       {props.kicker ? <AdLabel text={props.kicker} /> : null}
