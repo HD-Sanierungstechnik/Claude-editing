@@ -63,6 +63,7 @@ Eigene Marke mit eigenen Regeln – die HD-Psychologie-Regeln (Schadensbilder, �
 - Neues Buch: `python3 scripts/new_book.py <slug> --titel "…" --genre <kit>`; neues Video: `python3 scripts/new_video.py <buch> <A-F> "<thema>"`; bauen wie gewohnt mit `build.py <videoordner>`.
 - Bestehende Buchordner nie überschreiben; neue Genres als neues Kit in `genres/`.
 - Pflichten aus dem Genre-Kit (z. B. Trading: keine Rendite-/Kursversprechen, BaFin/ESMA) gehören in jeden Brief.
+- E-Book setzen (PDF, Leseprobe, Cover, Gumroad-Bilder): `python3 scripts/build_book.py brands/ebook/books/<buch>`; Layout in `brands/ebook/books/_layout/book.css`, Schriften in `assets/fonts/ebook/`.
 - Performance: `books/<buch>/performance.csv`, Auswertung `python3 scripts/performance.py`.
 
 ## Psychologie-Regeln HD Sanierungstechnik (Pflicht)

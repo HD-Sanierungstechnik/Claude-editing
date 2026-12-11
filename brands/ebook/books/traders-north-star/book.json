@@ -1,0 +1,32 @@
+{
+ "slug": "traders-north-star",
+ "titel": "THE TRADER'S NORTH STAR",
+ "untertitel": "Dein Kompass für Risiko, Disziplin und einen ruhigen Kopf",
+ "autor": "READCHARGE",
+ "genre": "trading",
+ "status": "manuskript",
+ "preis": "",
+ "shop_url": "",
+ "gumroad_produkt": "",
+ "gumroad_leseprobe": "",
+ "rabattcodes": {
+  "tiktok": "",
+  "instagram": "",
+  "youtube": ""
+ },
+ "leseprobe_url": "",
+ "cover": "output/books/traders-north-star/cover.png",
+ "palette": {},
+ "look": {},
+ "musik": {},
+ "notiz": "palette/look/musik leer lassen = Genre-Kit übernehmen; nur abweichende Werte eintragen",
+ "jahr": "2026",
+ "version": "Version 1.0 · Dezember 2026",
+ "impressum": "",
+ "leseprobe": [
+  "00-einleitung.md",
+  "10-teil-1.md",
+  "11-kap-was-trading-ist.md",
+  "12-kap-mathematik-des-verlierens.md"
+ ]
+}
