@@ -335,12 +335,26 @@ def layout_for(fmt):
     }[fmt]
 
 
+def load_brand(edit):
+    """Marke fürs Video: Standard assets/brand/brand.json, überschreibbar per edit.json
+    "brand": "pfad/brand.json" oder {"file": "pfad/brand.json", "accent": "#…", …} (z. B. E-Book-Dachmarke + Ressort-Akzent)."""
+    brand = json.loads((ROOT / "assets" / "brand" / "brand.json").read_text())
+    spec = edit.get("brand")
+    if isinstance(spec, str):
+        spec = {"file": spec}
+    if spec:
+        if spec.get("file"):
+            brand.update(json.loads((ROOT / spec["file"]).read_text()))
+        brand.update({k: v for k, v in spec.items() if k != "file"})
+    return brand
+
+
 def render_remotion(proj, edit, fmt, W, H, scale, mixed, words, out, exp, silent):
     job = REMOTION / "public" / "jobs" / proj.name
     job.mkdir(parents=True, exist_ok=True)
     clip = f"cut_{fmt.replace(':', 'x')}.mp4"
     shutil.copy2(mixed, job / clip)
-    brand = json.loads((ROOT / "assets" / "brand" / "brand.json").read_text())
+    brand = load_brand(edit)
     logo = brand.get("logo")
     if logo:
         (REMOTION / "public" / "brand").mkdir(parents=True, exist_ok=True)

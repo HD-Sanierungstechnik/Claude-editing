@@ -1,0 +1,76 @@
+{
+ "id": "produktivitaet",
+ "ressort": "Fokus",
+ "titel": "Produktivität",
+ "stimmung": "Erleichterung durch System. Hell, aufgeräumt, schnell, befriedigend.",
+ "palette": {
+  "bg": "#FAFAF7",
+  "ink": "#141414",
+  "akzent": "#FFB800",
+  "akzent2": "#00A67E",
+  "neutral": "#B5B1A8"
+ },
+ "look": {
+  "name": "clean",
+  "strength": 0.5
+ },
+ "correct": {
+  "exposure": 0.03
+ },
+ "typo": {
+  "display": "Fraunces",
+  "zahlen": "JetBrains Mono"
+ },
+ "bildwelt": [
+  "Top-Down-Schreibtisch, Ordnen, Abhaken (satisfying)",
+  "Timer, Kalender, Raster",
+  "Vorher/Nachher: Chaos → Ordnung"
+ ],
+ "vermeiden": [
+  "Hustle-Grind, 4-Uhr-Morgenroutine als Pflicht"
+ ],
+ "musik": {
+  "stimmung": "leicht, rhythmisch, lo-fi bis pop-minimal",
+  "bpm": [
+   95,
+   120
+  ],
+  "suche": [
+   "light lofi beat",
+   "playful minimal no vocals"
+  ]
+ },
+ "sfx": [
+  "Häkchen-Pop",
+  "Klick",
+  "Timer-Ding",
+  "Papier"
+ ],
+ "formate": {
+  "B": 0.35,
+  "E": 0.3,
+  "D": 0.15,
+  "C": 0.1,
+  "A": 0.05,
+  "F": 0.05
+ },
+ "hooks": [
+  "Du hast nicht zu wenig Zeit. Du hast zu viele offene Schleifen.",
+  "Die 2-Minuten-Regel ist falsch verstanden.",
+  "Mach heute nur diese 3 Dinge:"
+ ],
+ "pflicht": [
+  "Jede Methode zeigbar machen (Bildschirm/Hände), nicht nur erzählen"
+ ],
+ "tempo": {
+  "schnitt_s": [
+   1.0,
+   2.0
+  ],
+  "uebergaenge": [
+   "cut",
+   "slide",
+   "zoom"
+  ]
+ }
+}

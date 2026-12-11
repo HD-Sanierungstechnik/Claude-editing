@@ -19,7 +19,11 @@ const One: React.FC<{t: Title; brand: ReelProps['brand']}> = ({t, brand}) => {
   const op = 1 - outP;
   const base = Math.min(width, height);
   const style = t.style ?? 'center';
-  const big = style === 'center' ? base * 0.1 : style === 'lower' ? base * 0.085 : base * 0.045;
+  const nominal = style === 'center' ? base * 0.1 : style === 'lower' ? base * 0.085 : base * 0.045;
+  // Lange Einzelwörter (z. B. „Verlustaversion“) dürfen nicht abgeschnitten werden: Schrift so weit verkleinern,
+  // dass das längste Wort in 86 % der Breite passt (Versal-Breite ≈ 0,72 em, gemessen an Inter Display Black).
+  const longest = Math.max(...t.text.split(/\s+/).map((w) => w.length), 1);
+  const big = Math.min(nominal, (width * 0.86) / (longest * 0.72));
   const box: React.CSSProperties =
     style === 'center'
       ? {justifyContent: 'center', alignItems: 'center', textAlign: 'center'}

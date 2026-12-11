@@ -1,0 +1,53 @@
+# Dachmarke – Markenkonzept
+
+> Arbeitsname **Randnotiz** (Name, Handle und Claim stehen nur in `brand.json`; ein Wechsel ändert keine Ordner).
+
+## 1. Die Idee in einem Satz
+**Randnotiz ist das, was du in einem guten Buch unterstreichst – als 30-Sekunden-Video.**
+Der Account verkauft keine Bücher. Er schenkt jeden Tag eine Erkenntnis, die man jemandem weiterschicken will.
+Die Bücher sind der Ort, an dem es weitergeht.
+
+## 2. Warum das psychologisch trägt
+| Mechanismus | Wie Randnotiz ihn nutzt |
+|---|---|
+| **Neugierlücke** (Loewenstein) | Jeder Hook öffnet eine Frage, die erst am Ende geschlossen wird. |
+| **Soziale Währung** | Erkenntnisse, mit denen man klug wirkt → werden geteilt (Sends sind auf Instagram ein Top-Signal). |
+| **Reziprozität** | 4 von 5 Posts geben, ohne zu fragen. Wer bekommt, kauft eher. |
+| **Wiedererkennung / Mere Exposure** | Immer dieselben 5 Anker (Randlinie, Kicker, Typo, Endcard, Sound-Logo). Nach 3 Videos erkennt man den Account ohne Namen. |
+| **Serien-Gewohnheit** | Feste Serien mit Namen und Nummer („Denkfehler Nº 12“) – man wartet auf die nächste Folge. |
+| **Autorität ohne Arroganz** | Quellen, Zahlen, ruhige Stimme. Kein Hype, keine Versprechen. |
+| **Identität** | „Ich bin jemand, der Bücher liest und nachdenkt.“ Folgen = Selbstbild. |
+
+## 3. Positionierung
+- **Für wen:** Neugierige Selbstverbesserer, 22–45, die lieber verstehen als glauben. Sie lesen gern – oder wünschten, sie hätten mehr Zeit dafür.
+- **Gegen wen:** Hype-Accounts („passives Einkommen“), Zitat-Wallpaper, KI-Zusammenfassungs-Fließband.
+- **Versprechen:** In 30 Sekunden schlauer – und ehrlich.
+- **Beweis:** Jedes Video zeigt seine Quelle (Buch, Kapitel, Studie).
+
+## 4. Ressorts statt Genres
+Der Account funktioniert wie ein Magazin: eine Redaktion, mehrere Ressorts. Jedes Buch gehört zu einem Ressort und bekommt dessen Farbwelt.
+| Ressort | Genre-Kit | Akzent |
+|---|---|---|
+| **Geld** | `genres/trading.json` | Phosphor-Grün |
+| **Kopf** | `genres/psychologie.json` | Bernstein |
+| **Wachstum** | `genres/persoenlichkeit.json` | Orange |
+| **Arbeit** | `genres/business.json` | Kobaltblau |
+| **Fokus** | `genres/produktivitaet.json` | Gelb |
+| **Körper** | `genres/gesundheit.json` | Salbeigrün |
+Neue Genres = neue JSON-Datei in `genres/`. Bestehende Bücher bleiben unberührt.
+
+## 5. Stimme
+- **Wie ein kluger Freund, nicht wie ein Guru.** Du-Form, kurze Sätze, keine Ausrufezeichen-Ketten.
+- **Konkret statt groß:** „3 Nächte mit 5 Stunden Schlaf“ statt „Schlaf ist wichtig“.
+- **Ehrlich:** Zahlen nur mit Quelle. Risiken benennen (Trading, Gesundheit).
+- **Wörter, die wir nicht benutzen:** „Geheimnis, das sie dir verschweigen“, „garantiert“, „passiv reich“, „Life-Changing“.
+
+## 6. Konstant vs. variabel (die 5+5-Regel)
+**5 Anker, die nie wechseln** (Dachmarke): Randlinie · Kicker mit Nummer · Schriftsystem · Papier-Endcard · Sound-Logo.
+**5 Regler, die jedes Buch frei setzt** (Kampagne): Akzentfarbe · Farblook/Grading · Bildwelt · Musik · Tempo.
+So sieht ein Trading-Video anders aus als ein Psychologie-Video – und trotzdem erkennt man beide als Randnotiz.
+
+## 7. Offene Entscheidungen für die Freigabe
+1. Name: **Randnotiz** (Empfehlung) · Denkstoff · Kapitel Eins – Handle-Verfügbarkeit prüft der Nutzer auf den Plattformen.
+2. Gesicht/Stimme: gesichtslos mit eigener Stimme (Empfehlung) · mit Gesicht · nur Text + Musik.
+3. Verkaufsweg der E-Books (eigener Shop, Digistore24, Amazon KDP, Gumroad/Stan) – bestimmt Link-Hub und Tracking.

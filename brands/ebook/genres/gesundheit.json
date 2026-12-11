@@ -1,0 +1,75 @@
+{
+ "id": "gesundheit",
+ "ressort": "Körper",
+ "titel": "Gesundheit & Wissen",
+ "stimmung": "Vertrauen, Klarheit, Entlastung. Natürlich, hell, ruhig, wissenschaftlich sauber.",
+ "palette": {
+  "bg": "#EEF3EF",
+  "ink": "#14201A",
+  "akzent": "#2E9E7A",
+  "akzent2": "#E36B4A",
+  "neutral": "#93A39A"
+ },
+ "look": {
+  "name": "clean",
+  "strength": 0.35
+ },
+ "correct": {
+  "temp": 0.02
+ },
+ "typo": {
+  "display": "Fraunces",
+  "zahlen": "JetBrains Mono"
+ },
+ "bildwelt": [
+  "Natürliche Texturen (Wasser, Pflanzen, Haut im Tageslicht)",
+  "Alltag: Schlaf, Essen, Bewegung",
+  "Mythos/Fakt als Typo-Tafel"
+ ],
+ "vermeiden": [
+  "Laborkittel-Stock, Pillen, Vorher/Nachher-Körper",
+  "Angst-Bilder"
+ ],
+ "musik": {
+  "stimmung": "ruhig, klar, optimistisch",
+  "bpm": [
+   75,
+   100
+  ],
+  "suche": [
+   "calm clean ambient",
+   "bright minimal acoustic no vocals"
+  ]
+ },
+ "sfx": [
+  "Wasser",
+  "Atmen",
+  "weicher Ding"
+ ],
+ "formate": {
+  "D": 0.3,
+  "B": 0.3,
+  "E": 0.2,
+  "C": 0.1,
+  "A": 0.05,
+  "F": 0.05
+ },
+ "hooks": [
+  "Mythos: … Stimmt nicht. Hier ist, was die Forschung sagt.",
+  "Das passiert in deinem Körper nach 3 Nächten mit 5 Stunden Schlaf."
+ ],
+ "pflicht": [
+  "Heilmittelwerbegesetz: keine Heilversprechen, keine Angst-Werbung",
+  "Jede Gesundheitsaussage mit Quelle, Hinweis 'ersetzt keinen Arzt'"
+ ],
+ "tempo": {
+  "schnitt_s": [
+   2.0,
+   3.0
+  ],
+  "uebergaenge": [
+   "cut",
+   "dissolve"
+  ]
+ }
+}

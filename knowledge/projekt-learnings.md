@@ -9,3 +9,8 @@
 - **Musik-Drop exakt:** Drop = `at` der Flash-Transition aus `build/timeline_*.json`, Musikbett mit `soundkit.py bed --drop <at>` erzeugen.
 - Synth-Musikbett: Hall-Impulsantwort normieren, sonst Rauschteppich; Spannungsteil ~6 dB leiser als Drop.
 - Renderzeit 1080p, 11 s, drei Formate: ~6 min (Zeitlupe mit Zwischenbildern + Zoom auf doppelter Auflösung kosten am meisten).
+
+## 2026-12-11 – Aufbau E-Book-Dachmarke (Systemtest, synthetisches Material)
+- Marke pro Video über `edit.json → brand` funktioniert: Ressort-Akzent (Trading-Grün) erscheint in Hook-Box, Titel-Linie und Endcard-Button.
+- **Lange Einzelwörter in `titles`** („Verlustaversion“) wurden bei 9:16 abgeschnitten → `Titles.tsx` verkleinert die Schrift jetzt automatisch, bis das längste Wort in 86 % der Breite passt.
+- Remotion braucht `cd remotion && npm ci`, falls `node_modules` fehlt (frischer Container).

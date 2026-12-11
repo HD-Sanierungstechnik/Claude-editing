@@ -18,5 +18,12 @@ Bewertung: ★★★ übernehmen · ★★ mit Vorsicht · ★ nur Prinzip, Zahl
 | 2026-12-10 | [Epidemic Sound – J-Cuts und L-Cuts](https://www.epidemicsound.com/blog/j-cuts-and-l-cuts/) | Ton-Schnitt | ★★ | J-/L-Cut-Begriffe (noch nicht im Studio automatisiert) |
 | 2026-12-10 | [No Film School – Skin Tone Secrets (Cullen Kelly)](https://nofilmschool.com/color-grading-skin-tone-secrets) | Hauttöne | ★★★ | Haut = Priorität, Skin-Line als Ziel, Intention vor Regel |
 | 2026-12-10 | [PetaPixel – Match Cuts Part 2](https://petapixel.com/2019/11/06/match-cuts-part-2-how-to-create-compelling-transitions/) | Match Cuts | ★★ | Drei-Shot-Aufbau |
+| 2026-12-11 | [Buffer – TikTok Algorithm Guide 2026](https://buffer.com/resources/tiktok-algorithm/) | TikTok-Signale, Frequenz | ★★ | Wiedergabezeit zuerst, Keywords, 11-Mio-Frequenzanalyse |
+| 2026-12-11 | [YouTube Blog – Engaged Views](https://blog.youtube/inside-youtube/engaged-views-youtube-explained/) | Shorts-Zählung | ★★★ | Aufruf ab Frame 1 seit 24.08.2026, Empfehlungen unverändert |
+| 2026-12-11 | [vidIQ – YouTube Shorts Algorithm](https://vidiq.com/blog/post/youtube-shorts-algorithm/) | Shorts-Ausspielung | ★★ | Testgruppe, „Angesehen vs. Weggewischt“ |
+| 2026-12-11 | [BookBub/Reedsy – Short-Form Video for Books](https://insights.bookbub.com/how-to-use-short-form-video-market-your-book/) | Buchmarketing | ★★ | Länge 21–34 s, Formate, TikTok für neue Accounts |
+| 2026-12-11 | [SocialPilot – Instagram Reels Algorithm](https://www.socialpilot.co/blog/instagram-reels-algorithm) | Reels-Signale | ★★ | Sends, Trial Reels, Originalitäts-Strafe (Mosseri-Zitate ohne Primärquelle) |
+| 2026-12-11 | [Epidemic Sound – Instagram Algorithm 2026](https://www.epidemicsound.com/blog/how-the-instagram-algorithm-works/) | Instagram | ★★ | Signalgruppen, Wasserzeichen-Abwertung |
+| 2026-12-11 | [Rödl & Partner – BaFin/ESMA Finfluencer](https://www.roedl.com/insights/bafin-und-ema-nehmen-finfluencer-staerker-in-den-fokus-wie-muss-zukuenftig-finanzcontent-gestaltet-werden/) | Finanzrecht | ★★★ | Pflichten im Trading-Kit |
 
 Vollständiger Bericht mit Kritik: [Recherchebericht (Claude Doc)](https://claude.ai/artifact/P8jbXFoyx7iNJx39H5JNkR)

@@ -1,6 +1,7 @@
-# Claude Video Editing – HD Sanierungstechnik
+# Claude Video Editing – HD Sanierungstechnik + E-Book-Dachmarke
 
-Dieses Repo ist der Schnittplatz für Marketing-Videos (Reels, Shorts, TikTok, Ads).
+Dieses Repo ist der Schnittplatz für Marketing-Videos (Reels, Shorts, TikTok, Ads) zweier Marken:
+**HD Sanierungstechnik** (Regeln unten) und die **E-Book-Dachmarke** (Arbeitsname „Randnotiz“, alles unter `brands/ebook/`).
 Claude schneidet, untertitelt, vertont und exportiert per Befehl.
 
 ## Rohmaterial
@@ -55,7 +56,16 @@ Einmalig: `pip install -r requirements.txt` und `cd remotion && npm ci`
 - Marke: `assets/brand/brand.json` (Farben, Logo-Pfad z. B. `assets/brand/logo.png`).
 - Nach dem Rendern Kontaktbogen prüfen: `ffmpeg -i output/X.mp4 -vf "fps=1,scale=270:-1,tile=6x3" -frames:v 1 check.png`
 
-## Psychologie-Regeln (Pflicht)
+## E-Book-Dachmarke (`brands/ebook/`)
+Eigene Marke mit eigenen Regeln – die HD-Psychologie-Regeln (Schadensbilder, „Kostenlose Schadensanalyse“) gelten dort **nicht**.
+- Einstieg: `brands/ebook/README.md`; Marke `marke.md`, Look `identitaet.md`, Formate A–F `formate.md`, Strategie `strategie.md`, Ablauf `workflow.md`.
+- Vererbung: `brand.json` → `genres/<genre>.json` → `books/<buch>/book.json` → `videos/<ordner>/edit.json` (Feld `"brand"` setzt Dachmarke + Ressort-Akzent).
+- Neues Buch: `python3 scripts/new_book.py <slug> --titel "…" --genre <kit>`; neues Video: `python3 scripts/new_video.py <buch> <A-F> "<thema>"`; bauen wie gewohnt mit `build.py <videoordner>`.
+- Bestehende Buchordner nie überschreiben; neue Genres als neues Kit in `genres/`.
+- Pflichten aus dem Genre-Kit (z. B. Trading: keine Rendite-/Kursversprechen, BaFin/ESMA) gehören in jeden Brief.
+- Performance: `books/<buch>/performance.csv`, Auswertung `python3 scripts/performance.py`.
+
+## Psychologie-Regeln HD Sanierungstechnik (Pflicht)
 - **Hook in 0–1,5 s**: stärkstes Bild zuerst (Schaden, Ergebnis, Überraschung), nie Logo-Intro.
   Hook-Text als Frage oder Spannung: „Das fand der Kunde hinter seiner Tapete…"
 - **Open Loop**: Auflösung (Vorher→Nachher) erst gegen Ende, damit bis zum Schluss geschaut wird.
