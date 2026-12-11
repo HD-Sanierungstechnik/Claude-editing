@@ -20,3 +20,13 @@
 - Endcard ohne Cover: Block vertikal zentrieren + `text-wrap: balance`, sonst bleibt ein Wort allein („auf.“) und unten entsteht ein Loch.
 - Sound-Logo gehört exakt auf `contentSec` (Start der Endcard) – `soundLogo` in edit.json erledigt das.
 - Fontsource-woff2 „latin“ enthält ä/ö/ü/ß; Schriften liegen in `remotion/public/fonts/` mit OFL-Lizenz.
+
+## 2026-12-11 · Cinematic Reel „the edge“ (THE TRADER'S NORTH STAR, Dark Luxury)
+- **Stock legal beschaffen:** Pexels-Videos lassen sich über den offiziellen Download-Link `https://www.pexels.com/download/video/<id>/` laden (leitet auf `videos.pexels.com`); IDs per Websuche mit `allowed_domains: pexels.com` finden. Suchseiten selbst sind per Cloudflare gesperrt, nicht umgehen.
+- **Personen-Konsistenz mit Stock:** Protagonist fast nur als Silhouette/Rückansicht zeigen (dunkle Haare, dunkle Kleidung), höchstens eine Einstellung mit Gesicht im Halbschatten. Augen-Close-ups anderer Personen weglassen, sie brechen die Figur.
+- **Musik aufs Schnittraster:** Segmentlängen als Vielfache eines halben Schlags (80 BPM → 0,375 s) planen; Übergänge mit Dauer (dip/dissolve) verkürzen die Zeitleiste → das Segment danach um die Übergangsdauer verlängern, sonst rutscht alles vom Raster.
+- **Eigene Filmmusik:** `score.py` im Videoordner (Drone, Felt-Piano, Uhr-Ticken als Motiv, Herzschlag, Boom). Booms nicht >6–8 dB über dem Rest, sonst drückt loudnorm den ganzen Track; Wendepunkt muss lauter/wärmer sein als die Spannung davor (RMS je 1,5 s prüfen).
+- **Look `noir`:** Teal-Schatten, Sättigung 0,72, Luma-Korn `noise=c0s=7:c0f=t+u` – vereinheitlicht Stock aus sehr unterschiedlichen Quellen gut. Helle Clips (Papier, Wand) zusätzlich mit `correct.exposure` −0,08 bis −0,16 angleichen.
+- **Crop-Fokus vertikal:** bei Rückansicht vor heller Wand `focus` y ≈ 0,6 + Zoom 1,1; y = 0,85 schnitt den Kopf ab.
+- **Typo:** bei zentrierten Zeilen `textWrap: 'balance'`, sonst bleibt ein Wort allein in Zeile 2 („entry.“, „you.“).
+- Remotion-Vorlage `template: "noir"` (`remotion/src/Noir.tsx`): Wort-für-Wort-Zeilen aus `titles` (`sub` = Akzentwort, `style: center` = größer), Buch-Reveal (`cta.bookSec`, `cta.line`) und CTA (`cta.subtitle` groß, `cta.offer`), `kicker` = Kennzeichnung oben links.

@@ -6,12 +6,17 @@ import {Hook} from './Hook';
 import {Titles} from './Titles';
 import {ChargeBar, Kicker, RcCaptions, RcEndCard, SerifHook} from './ReadCharge';
 import {ReelProps} from './types';
+import {NoirReel} from './Noir';
 
 export const Reel: React.FC<ReelProps> = (props) => {
   const {fps, durationInFrames, hook, cta} = props;
   const ctaFrames = cta ? Math.round(cta.durationSec * fps) : 0;
   const ctaStart = durationInFrames - ctaFrames;
   const hookFrames = hook ? Math.round(hook.durationSec * fps) : 0;
+
+  if (props.template === 'noir') {
+    return <NoirReel {...props} />;
+  }
 
   if (props.template === 'readcharge') {
     const contentSec = props.contentSec ?? ctaStart / fps;
