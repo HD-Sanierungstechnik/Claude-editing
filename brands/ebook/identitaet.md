@@ -45,5 +45,5 @@ Regel: **Pro Bild höchstens Rot + ein Akzent.** Alles andere ist Papier, Tinte 
 - Übergänge pro Ressort aus dem Genre-Kit; Flash/Whip höchstens einmal pro Video.
 
 ## Was im Studio schon geht und was nach der Freigabe gebaut wird
-- **Schon jetzt:** Ressort-Akzent und Marke pro Video (`edit.json → brand`), Looks, Untertitel, Titel, Endcard mit CTA, QC.
-- **Nach Freigabe (Phase 2):** Remotion-Vorlage „READCHARGE“ mit Fraunces/JetBrains Mono, Ladebalken, Kicker-Nummer, Unterstreichung, Papier-Endcard mit Cover, Sound-Logo (eigene Aufnahme oder Soundkit).
+- **Umgesetzt (2026-12-11):** Remotion-Vorlage `template: "readcharge"` (`remotion/src/ReadCharge.tsx`) mit allen 5 Ankern: Ladebalken, Kicker, Serif-Hook mit Unterstreichung, Inter-Untertitel, Serif-Titel, Papier-Endcard mit Cover und „100 % geladen“, Sound-Logo `assets/sfx/chargelogo.wav` (`scripts/soundkit.py sfx`). `new_video.py` setzt alles vor. Referenz: `projects/2026-12-11-readcharge-demo/`.
+- **Später:** Karussell-/Story-Vorlagen im selben Look, Cover-Mockup in 3D-Ansicht.

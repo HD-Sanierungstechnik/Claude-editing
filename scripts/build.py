@@ -258,6 +258,9 @@ def build_mix(edit, cut, out, timeline, content_len):
         mix.append("[atmo]")
         k += 1
     sfx = list(edit.get("sfx", []))
+    if edit.get("soundLogo") and edit.get("cta"):
+        # Sound-Logo der Marke genau auf den Start der Endcard (Ende des Inhalts)
+        sfx.append({"file": edit["soundLogo"], "at": content_len, "volume": 0.7})
     if audio.get("transitionSfx", True):
         for tl in timeline[1:]:
             if tl.get("sfx"):
@@ -349,7 +352,7 @@ def load_brand(edit):
     return brand
 
 
-def render_remotion(proj, edit, fmt, W, H, scale, mixed, words, out, exp, silent):
+def render_remotion(proj, edit, fmt, W, H, scale, mixed, words, out, exp, silent, content_len=None):
     job = REMOTION / "public" / "jobs" / proj.name
     job.mkdir(parents=True, exist_ok=True)
     clip = f"cut_{fmt.replace(':', 'x')}.mp4"
@@ -374,7 +377,16 @@ def render_remotion(proj, edit, fmt, W, H, scale, mixed, words, out, exp, silent
         "captions": {"wordsPerChunk": caps["wordsPerChunk"], "position": caps["position"], "fontSize": caps["fontSize"]},
         "layout": {"hookTop": lay["hookTop"], "hookSize": lay["hookSize"]},
         "titles": edit.get("titles", []),
+        "template": edit.get("template") or brand.get("template") or "default",
+        "kicker": edit.get("kicker"),
+        "underline": edit.get("underline"),
+        "cover": None,
+        "contentSec": content_len,
     }
+    if edit.get("cover"):
+        (REMOTION / "public" / "brand").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / edit["cover"], REMOTION / "public" / "brand" / Path(edit["cover"]).name)
+        props["cover"] = f"brand/{Path(edit['cover']).name}"
     props_file = job / f"props_{fmt.replace(':', 'x')}.json"
     props_file.write_text(json.dumps(props, ensure_ascii=False, indent=1))
     env = dict(os.environ)
@@ -415,7 +427,7 @@ def build_one(proj, edit_all, fmt, a):
     else:
         words = get_words(proj, edit, cut, a.retranscribe)
         out = ROOT / "output" / f"{proj.name}_{tag}.mp4"
-        render_remotion(proj, edit, fmt, W, H, scale, mixed, words, out, exp, silent)
+        render_remotion(proj, edit, fmt, W, H, scale, mixed, words, out, exp, silent, content_len)
     info = probe(out)
     print(f"\n✓ Fertig: {out.relative_to(ROOT)}  ({info['width']}x{info['height']}, {info['duration']:.1f}s)")
     if a.qc:

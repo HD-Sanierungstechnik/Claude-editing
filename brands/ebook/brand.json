@@ -2,6 +2,7 @@
   "_info": "Dachmarke der E-Books. Konstante Anker: gelten für JEDES Buch. Name entschieden 2026-12-11: READCHARGE.",
   "name": "READCHARGE",
   "handle": "@readcharge",
+  "template": "readcharge",
   "claim": "Lies dich auf.",
   "colors": {
     "papier": "#F2EDE4",

@@ -14,3 +14,9 @@
 - Marke pro Video über `edit.json → brand` funktioniert: Ressort-Akzent (Trading-Grün) erscheint in Hook-Box, Titel-Linie und Endcard-Button.
 - **Lange Einzelwörter in `titles`** („Verlustaversion“) wurden bei 9:16 abgeschnitten → `Titles.tsx` verkleinert die Schrift jetzt automatisch, bis das längste Wort in 86 % der Breite passt.
 - Remotion braucht `cd remotion && npm ci`, falls `node_modules` fehlt (frischer Container).
+
+## 2026-12-11 – READCHARGE-Vorlage (Demo, synthetisches Material)
+- Serif-Hook braucht ~104 px (1,35 × hookSize), sonst wirkt er neben dem Ladebalken zu leise; Untertitel in Normalschreibung ~92 px.
+- Endcard ohne Cover: Block vertikal zentrieren + `text-wrap: balance`, sonst bleibt ein Wort allein („auf.“) und unten entsteht ein Loch.
+- Sound-Logo gehört exakt auf `contentSec` (Start der Endcard) – `soundLogo` in edit.json erledigt das.
+- Fontsource-woff2 „latin“ enthält ä/ö/ü/ß; Schriften liegen in `remotion/public/fonts/` mit OFL-Lizenz.

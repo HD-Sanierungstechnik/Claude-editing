@@ -67,12 +67,17 @@ def main():
         "audio": {"silent": False, "transitionSfx": False},
         "voice": {"clean": True},
         "sfx": [],
-        "hook": {"text": "", "durationSec": 2.0},
+        "template": "readcharge",
+        "kicker": f"{brand['name'].upper()} · Nº ___ · {kit['ressort'].upper()}",
+        "hook": {"text": "", "durationSec": 2.4},
+        "underline": "",
+        "cover": book.get("cover") or None,
+        "soundLogo": "chargelogo",
         "highlight": [],
         "captions": {"enabled": True, "wordsPerChunk": brand["captions"]["wordsPerChunk"]},
         "titles": [],
-        "cta": {"title": brand["cta"]["direct" if direct else "value"],
-                "subtitle": book.get("titel", ""), "durationSec": 3},
+        "cta": ({"title": book.get("titel") or "Buchtitel", "subtitle": "Leseprobe gratis · Link in Bio", "durationSec": 3}
+                if direct else {"title": "Lies dich jeden Tag auf.", "subtitle": "Folgen", "durationSec": 2.5}),
         "whisperModel": "small",
     }
     (vdir / "edit.json").write_text(json.dumps(edit, ensure_ascii=False, indent=1) + "\n")
@@ -89,7 +94,7 @@ def main():
   2.
   3.
 - **Gewählter Hook + Grund:**
-- **CTA:** {edit['cta']['title']}{' · Kennzeichnung „Werbung“' if direct else ''}
+- **CTA:** {edit['cta']['title']} / {edit['cta']['subtitle']}{' · Kennzeichnung „Werbung“' if direct else ''}
 - **Musik:** {edit['music']['_stimmung']}
 - **Pflicht (Genre):** {'; '.join(kit.get('pflicht', []))}
 
