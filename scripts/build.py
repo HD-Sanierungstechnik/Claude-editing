@@ -382,6 +382,8 @@ def render_remotion(proj, edit, fmt, W, H, scale, mixed, words, out, exp, silent
         "underline": edit.get("underline"),
         "cover": None,
         "contentSec": content_len,
+        "graphics": edit.get("graphics", []),
+        "kickerHold": edit.get("kickerHold"),
     }
     if edit.get("cover"):
         (REMOTION / "public" / "brand").mkdir(parents=True, exist_ok=True)

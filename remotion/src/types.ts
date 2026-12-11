@@ -29,6 +29,10 @@ export type ReelProps = {
   cover?: string | null;
   /** Sekunden bis zur Endcard (Ladebalken erreicht dort 100 %) */
   contentSec?: number;
+  /** Grafik-Bausteine (RcGraphics.tsx) */
+  graphics?: {type: string; from: number; to: number; [k: string]: unknown}[];
+  /** Sekunden, die der Kicker steht */
+  kickerHold?: number;
 };
 
 export type Title = {

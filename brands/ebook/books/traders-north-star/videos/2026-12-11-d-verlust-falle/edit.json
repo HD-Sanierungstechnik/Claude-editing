@@ -1,0 +1,196 @@
+{
+ "_info": "THE TRADER'S NORTH STAR · Format D (Denkfehler Nº) · Beat-Sheet: brands/ebook/formate.md",
+ "format": "9:16",
+ "reframe": "crop",
+ "brand": {
+  "file": "brands/ebook/brand.json",
+  "primary": "#0B0F14",
+  "accent": "#3DDC97"
+ },
+ "look": {
+  "name": "dark_luxury",
+  "strength": 0.3
+ },
+ "segments": [
+  {
+   "src": "input/broll/rc-nacht-plate.mp4",
+   "in": 0,
+   "out": 20.5,
+   "_warum": "neutrale Nacht-Fläche; Bild entsteht aus Grafik-Bausteinen (text-first)"
+  }
+ ],
+ "music": {
+  "file": "assets/music/tns-d-bed.wav",
+  "volume": 0.55,
+  "duck": false,
+  "fadeIn": 0.2,
+  "fadeOut": 1.0,
+  "_stimmung": "dunkel, minimal, pulsierend; Spannung statt Hype",
+  "_quelle": "scripts/soundkit.py (lizenzfrei, Epidemic-Download gesperrt)"
+ },
+ "audio": {
+  "silent": false,
+  "transitionSfx": false,
+  "originalVolume": 0,
+  "truePeak": -2.0
+ },
+ "voice": {
+  "clean": true
+ },
+ "sfx": [
+  {
+   "file": "riser",
+   "at": 6.9,
+   "volume": 0.25
+  },
+  {
+   "file": "impact",
+   "at": 4.7,
+   "volume": 0.45
+  },
+  {
+   "file": "tick",
+   "at": 8.8,
+   "volume": 0.35
+  },
+  {
+   "file": "tick",
+   "at": 9.45,
+   "volume": 0.35
+  },
+  {
+   "file": "tick",
+   "at": 10.1,
+   "volume": 0.35
+  },
+  {
+   "file": "tick",
+   "at": 10.75,
+   "volume": 0.35
+  },
+  {
+   "file": "tick",
+   "at": 11.4,
+   "volume": 0.35
+  }
+ ],
+ "template": "readcharge",
+ "kicker": "READCHARGE · Nº 001 · GELD",
+ "hook": {
+  "text": "Minus 50 %. Wie viel brauchst du zurück?",
+  "durationSec": 2.6
+ },
+ "underline": "zurück",
+ "cover": null,
+ "soundLogo": "chargelogo",
+ "highlight": [],
+ "captions": {
+  "enabled": false,
+  "wordsPerChunk": 2
+ },
+ "titles": [],
+ "cta": {
+  "title": "Lies dich jeden Tag auf.",
+  "subtitle": "Folgen",
+  "durationSec": 2.5
+ },
+ "whisperModel": "small",
+ "graphics": [
+  {
+   "type": "sky",
+   "from": 0,
+   "to": 20.5,
+   "star": false
+  },
+  {
+   "type": "chart",
+   "from": 0,
+   "to": 8.4,
+   "y": 0.8,
+   "opacity": 0.4,
+   "drawSec": 6,
+   "seed": 11
+  },
+  {
+   "type": "text",
+   "from": 2.8,
+   "to": 4.6,
+   "y": 0.3,
+   "text": "Die meisten sagen: 50 %.",
+   "size": 92
+  },
+  {
+   "type": "stat",
+   "from": 4.6,
+   "to": 8.4,
+   "y": 0.28,
+   "start": 0,
+   "value": 100,
+   "prefix": "+",
+   "suffix": " %",
+   "label": "Erst dann bist du wieder bei null.",
+   "countSec": 1.1
+  },
+  {
+   "type": "rows",
+   "from": 8.6,
+   "to": 15.2,
+   "y": 0.22,
+   "title": "DER WEG ZURÜCK",
+   "head": [
+    "Verlust",
+    "nötiger Gewinn"
+   ],
+   "rows": [
+    [
+     "−10 %",
+     "+11 %"
+    ],
+    [
+     "−20 %",
+     "+25 %"
+    ],
+    [
+     "−30 %",
+     "+43 %"
+    ],
+    [
+     "−50 %",
+     "+100 %"
+    ],
+    [
+     "−75 %",
+     "+300 %"
+    ]
+   ],
+   "highlight": [
+    3,
+    4
+   ],
+   "step": 0.65
+  },
+  {
+   "type": "note",
+   "from": 8.6,
+   "to": 15.2,
+   "text": "Rechnung aus THE TRADER'S NORTH STAR, Kap. 2"
+  },
+  {
+   "type": "text",
+   "from": 15.4,
+   "to": 18.4,
+   "y": 0.3,
+   "text": "Kleine Verluste sind Betriebskosten.\nGroße sind Lebensgefahr.",
+   "underline": "Lebensgefahr",
+   "size": 82
+  },
+  {
+   "type": "text",
+   "from": 18.6,
+   "to": 20.5,
+   "y": 0.32,
+   "text": "Schick das jemandem, der gerade einen Verlust aussitzt.",
+   "size": 70
+  }
+ ]
+}

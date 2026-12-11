@@ -1,0 +1,146 @@
+{
+ "_info": "THE TRADER'S NORTH STAR · Format A (Cinematic Book Ad) · Beat-Sheet: brands/ebook/formate.md",
+ "format": "9:16",
+ "reframe": "crop",
+ "brand": {
+  "file": "brands/ebook/brand.json",
+  "primary": "#0B0F14",
+  "accent": "#3DDC97"
+ },
+ "look": {
+  "name": "dark_luxury",
+  "strength": 0.3
+ },
+ "segments": [
+  {
+   "src": "input/broll/rc-nacht-plate.mp4",
+   "in": 0,
+   "out": 17.0,
+   "_warum": "neutrale Nacht-Fläche; Bild entsteht aus Grafik-Bausteinen (text-first)"
+  }
+ ],
+ "music": {
+  "file": "assets/music/tns-a-bed.wav",
+  "volume": 0.55,
+  "duck": false,
+  "fadeIn": 0.2,
+  "fadeOut": 1.0,
+  "_stimmung": "dunkel, minimal, pulsierend; Spannung statt Hype",
+  "_quelle": "scripts/soundkit.py (lizenzfrei, Epidemic-Download gesperrt)"
+ },
+ "audio": {
+  "silent": false,
+  "transitionSfx": false,
+  "originalVolume": 0,
+  "truePeak": -2.0
+ },
+ "voice": {
+  "clean": true
+ },
+ "sfx": [
+  {
+   "file": "impact",
+   "at": 0.0,
+   "volume": 0.5
+  },
+  {
+   "file": "riser",
+   "at": 7.5,
+   "volume": 0.3
+  },
+  {
+   "file": "impact",
+   "at": 9.0,
+   "volume": 0.5
+  },
+  {
+   "file": "whoosh",
+   "at": 12.4,
+   "volume": 0.3
+  }
+ ],
+ "template": "readcharge",
+ "kicker": "WERBUNG · READCHARGE · GELD",
+ "hook": {
+  "text": "Du kennst deinen Plan. Und brichst ihn trotzdem.",
+  "durationSec": 2.7
+ },
+ "underline": "trotzdem",
+ "cover": "input/broll/tns-cover.png",
+ "soundLogo": "chargelogo",
+ "highlight": [],
+ "captions": {
+  "enabled": false,
+  "wordsPerChunk": 2
+ },
+ "titles": [],
+ "cta": {
+  "title": "THE TRADER'S NORTH STAR",
+  "subtitle": "Leseprobe gratis · Link in Bio",
+  "durationSec": 3
+ },
+ "whisperModel": "small",
+ "graphics": [
+  {
+   "type": "sky",
+   "from": 0,
+   "to": 17.0,
+   "star": true,
+   "starAt": 0.05,
+   "starX": 0.78,
+   "starY": 0.17,
+   "lineTo": 0.72,
+   "lineAt": 9.2
+  },
+  {
+   "type": "chart",
+   "from": 0.3,
+   "to": 12.8,
+   "y": 0.76,
+   "volatility": 1.6,
+   "drawSec": 4,
+   "opacity": 0.85,
+   "seed": 3
+  },
+  {
+   "type": "text",
+   "from": 2.9,
+   "to": 5.8,
+   "y": 0.3,
+   "text": "Kurse springen.\nGefühle auch.",
+   "size": 100
+  },
+  {
+   "type": "text",
+   "from": 6.0,
+   "to": 8.8,
+   "y": 0.3,
+   "text": "FOMO. Rachetrades.\nTilt.",
+   "size": 104
+  },
+  {
+   "type": "text",
+   "from": 9.0,
+   "to": 12.4,
+   "y": 0.3,
+   "text": "Dein Nordstern\nbleibt stehen.",
+   "underline": "Nordstern",
+   "size": 104
+  },
+  {
+   "type": "cover",
+   "from": 12.6,
+   "to": 17.0,
+   "y": 0.24,
+   "width": 0.56
+  },
+  {
+   "type": "note",
+   "from": 13.2,
+   "to": 17.0,
+   "y": 0.74,
+   "text": "Risiko · Disziplin · ruhiger Kopf"
+  }
+ ],
+ "kickerHold": 17.0
+}

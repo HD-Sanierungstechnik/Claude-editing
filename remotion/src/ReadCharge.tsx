@@ -48,7 +48,7 @@ export const Kicker: React.FC<{text: string; onPaper?: boolean; holdSec?: number
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
   const L = rcLayout(width, height);
-  const f1 = holdSec * fps;
+  const f1 = Math.max((holdSec ?? 2.6) * fps, 20);
   const op = interpolate(frame, [2, 10, f1 - 8, f1], [0, 1, 1, onPaper ? 1 : 0], clamp);
   return (
     <div style={{position: 'absolute', left: L.textX, top: L.top + 6, fontFamily: MONO, fontSize: 30, letterSpacing: '0.06em',
