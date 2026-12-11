@@ -1,0 +1,139 @@
+/* READCHARGE Buchsatz – A5, Bildschirm zuerst, druckbar. Farben per CSS-Variablen aus Marke + Genre-Kit. */
+@font-face{font-family:"Fraunces";src:url(F/fraunces-latin-300-normal.woff2);font-weight:300}
+@font-face{font-family:"Fraunces";src:url(F/fraunces-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:"Fraunces";src:url(F/fraunces-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:"Fraunces";src:url(F/fraunces-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:"Fraunces";src:url(F/fraunces-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:"Fraunces";src:url(F/fraunces-latin-300-italic.woff2);font-weight:300;font-style:italic}
+@font-face{font-family:"Fraunces";src:url(F/fraunces-latin-400-italic.woff2);font-weight:400;font-style:italic}
+@font-face{font-family:"Fraunces";src:url(F/fraunces-latin-600-italic.woff2);font-weight:600;font-style:italic}
+@font-face{font-family:"Inter";src:url(F/inter-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:"Inter";src:url(F/inter-latin-400-italic.woff2);font-weight:400;font-style:italic}
+@font-face{font-family:"Inter";src:url(F/inter-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:"Inter";src:url(F/inter-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:"Inter";src:url(F/inter-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:"JetBrains Mono";src:url(F/jetbrains-mono-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:"JetBrains Mono";src:url(F/jetbrains-mono-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:"JetBrains Mono";src:url(F/jetbrains-mono-latin-700-normal.woff2);font-weight:700}
+
+:root{--nacht:#0B0F14;--ink:#17191C;--papier:#F2EDE4;--signal:#E5432D;--grau:#8A857C;
+  --akzent:#3DDC97;--akzent-dunkel:#0F7A55;--akzent-hell:#EAF7F0;--rot-hell:#FCEDEA;--linie:#E4E0D8}
+@page{size:148mm 210mm;margin:17mm 15mm 20mm 17mm;
+  @bottom-center{content:counter(page);font:500 7pt "JetBrains Mono";color:#8A857C;letter-spacing:.08em}}
+@page voll{margin:0;@bottom-center{content:none}}
+@page ohne{@bottom-center{content:none}}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:400 9.4pt/1.58 "Inter",sans-serif;color:var(--ink);hyphens:auto;-webkit-hyphens:auto;
+  font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility;orphans:3;widows:3}
+p{margin:0 0 .75em}
+strong,b{font-weight:600}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:"Fraunces",serif;font-weight:600;line-height:1.15;color:var(--nacht);hyphens:manual}
+h2{font-size:13.5pt;margin:1.5em 0 .55em;break-after:avoid}
+h3{font-size:11pt;margin:1.2em 0 .4em;break-after:avoid}
+ul,ol{margin:0 0 .8em;padding-left:1.25em}
+li{margin:.18em 0}
+li::marker{color:var(--akzent-dunkel);font-weight:600}
+
+/* Ganzseitige Flächen */
+.voll{page:voll;width:148mm;height:209.6mm;overflow:hidden;position:relative;break-after:page}
+.ohne{page:ohne}
+.seite{break-before:page}
+
+/* Teil-Seiten (dunkel) */
+.teil{background:var(--nacht);color:#E8E6E1;padding:0 20mm 0 26mm;display:flex;flex-direction:column;justify-content:center}
+.teil .nr{font:500 8pt "JetBrains Mono";letter-spacing:.28em;color:var(--akzent);margin-bottom:6mm}
+.teil h1{color:#F4F1EA;font-size:30pt;font-weight:400;margin:0 0 6mm;letter-spacing:-.01em}
+.teil .teil-sub{font:300 italic 12pt/1.45 "Fraunces";color:#A9B1BC;max-width:90mm}
+.teil .bar{position:absolute;left:14mm;top:0;bottom:0;width:1.6pt;background:#1E2630}
+.teil .bar i{position:absolute;left:0;top:0;width:100%;background:var(--signal)}
+.teil svg.himmel{position:absolute;inset:0;width:100%;height:100%}
+
+/* Kapitelöffner */
+.kapitel{break-before:page}
+.opener{position:relative;padding:14mm 0 7mm 9mm;margin-bottom:7mm}
+.opener .lade{position:absolute;left:0;top:0;bottom:0;width:1.6pt;background:var(--linie)}
+.opener .lade i{position:absolute;left:0;top:0;width:100%;background:var(--signal)}
+.opener .kicker{font:500 6.8pt "JetBrains Mono";letter-spacing:.2em;color:var(--grau);text-transform:uppercase;margin:0 0 5mm}
+.opener .gross{font:300 44pt/1 "Fraunces";color:var(--akzent-dunkel);margin:0 0 3mm;letter-spacing:-.02em}
+.opener h1{font-size:21pt;margin:0;letter-spacing:-.01em}
+.opener .ladestand{display:block;margin-top:3.5mm;font:500 6pt "JetBrains Mono";letter-spacing:.14em;color:var(--signal)}
+.lead{font:400 italic 11.6pt/1.5 "Fraunces";color:#33373D;margin:0 0 1.3em}
+
+/* Kästen */
+.merke,.uebung,.warnung,.beispiel,.formel,.checkliste,.plan,.rechtlich,.zitat{break-inside:avoid;margin:1.1em 0}
+.merke{background:var(--akzent-hell);border-left:2.4pt solid var(--akzent-dunkel);padding:3.2mm 4mm 1.2mm}
+.merke::before{content:"MERKE";display:block;font:700 6.4pt "JetBrains Mono";letter-spacing:.2em;color:var(--akzent-dunkel);margin-bottom:1.4mm}
+.uebung{border:1pt dashed #9BA3AD;padding:3.2mm 4mm 1.2mm;border-radius:1.5mm}
+.uebung::before{content:"ÜBUNG";display:block;font:700 6.4pt "JetBrains Mono";letter-spacing:.2em;color:var(--nacht);margin-bottom:1.4mm}
+.warnung{background:var(--rot-hell);border-left:2.4pt solid var(--signal);padding:3.2mm 4mm 1.2mm}
+.warnung::before{content:"ACHTUNG";display:block;font:700 6.4pt "JetBrains Mono";letter-spacing:.2em;color:#B8321F;margin-bottom:1.4mm}
+.beispiel{background:var(--papier);padding:3.2mm 4mm 1.2mm}
+.beispiel::before{content:"FALLBEISPIEL";display:block;font:700 6.4pt "JetBrains Mono";letter-spacing:.2em;color:var(--grau);margin-bottom:1.4mm}
+.formel{background:var(--nacht);color:#E8E6E1;font:500 8.2pt/1.75 "JetBrains Mono";padding:3.6mm 4.5mm;border-radius:1.2mm}
+.formel b{color:var(--akzent);font-weight:700}
+.zitat{font:400 italic 15pt/1.3 "Fraunces";color:var(--nacht);text-align:center;padding:5mm 6mm;margin:1.6em 0}
+.zitat::before,.zitat::after{content:"";display:block;width:10mm;height:1.2pt;background:var(--signal);margin:0 auto 4mm}
+.zitat::after{margin:4mm auto 0}
+.checkliste{border-top:1.2pt solid var(--nacht);border-bottom:1pt solid var(--linie);padding:3mm 0 1mm}
+.checkliste ul{list-style:none;padding-left:0}
+.checkliste ul li{position:relative;padding-left:6.5mm;margin:.4em 0}
+.checkliste ul li::before{content:"";position:absolute;left:0;top:.28em;width:3mm;height:3mm;border:1pt solid var(--nacht);border-radius:.5mm}
+.checkliste ol li{margin:.35em 0}
+.checkliste.notaus{border-top-color:var(--signal)}
+.plan{background:#F7F5F0;border:1pt solid var(--linie);padding:4mm 4.5mm 2mm;font-size:8.8pt}
+.plan.vorlage{background:none;line-height:1.8;font-size:8.4pt;padding-top:3mm}
+.rechtlich{font-size:8.4pt;color:#3B3F45}
+.signatur{font:500 7pt "JetBrains Mono";letter-spacing:.2em;color:var(--grau);margin-top:10mm}
+
+/* Tabellen */
+.tabelle-titel{font:700 6.6pt "JetBrains Mono";letter-spacing:.18em;text-transform:uppercase;color:var(--grau);margin:1.3em 0 1.6mm;break-after:avoid}
+table{width:100%;border-collapse:collapse;margin:0 0 1em;font-size:8.2pt;break-inside:avoid}
+th{font:600 7.4pt "Inter";text-align:left;color:var(--nacht);border-bottom:1.2pt solid var(--nacht);padding:1.6mm 1.6mm 1.4mm}
+td{padding:1.45mm 1.6mm;border-bottom:.6pt solid var(--linie);font-variant-numeric:tabular-nums}
+td strong{color:var(--akzent-dunkel)}
+.quelle{font-size:7pt;color:var(--grau);margin-top:-.6em;line-height:1.45}
+
+/* Fußnoten */
+.footnote{font-size:7.2pt;color:var(--grau);margin-top:6mm;line-height:1.45}
+.footnote hr{border:0;border-top:.6pt solid var(--linie);width:20mm;margin:0 0 2mm}
+.footnote ol{padding-left:1.1em}
+.footnote-backref{display:none}
+sup a{color:var(--akzent-dunkel);font-weight:600;font-size:.8em}
+
+/* Titelei */
+.titelseite{display:flex;flex-direction:column;justify-content:space-between;padding:30mm 20mm 22mm 24mm;background:#FFF}
+.titelseite .bar{position:absolute;left:14mm;top:30mm;height:72mm;width:1.6pt;background:var(--signal)}
+.titelseite .k{font:500 7pt "JetBrains Mono";letter-spacing:.24em;color:var(--grau)}
+.titelseite h1{font-size:28pt;font-weight:400;margin:5mm 0 0;line-height:1.02;letter-spacing:-.01em}
+.titelseite h1 small{display:block;font:500 9pt "JetBrains Mono";letter-spacing:.24em;margin-bottom:3mm;color:var(--nacht)}
+.titelseite .u{font:300 italic 12pt/1.4 "Fraunces";color:#4A4F57;margin-top:5mm;max-width:92mm}
+.impressum{font-size:7.6pt;color:#4A4F57;display:flex;flex-direction:column;justify-content:flex-end;height:170mm}
+.impressum p{margin:0 0 .9em}
+
+/* Inhaltsverzeichnis */
+.toc h1{font-size:19pt;margin:0 0 3mm}
+.toc .gruppe{font:500 6.2pt "JetBrains Mono";letter-spacing:.2em;color:var(--akzent-dunkel);text-transform:uppercase;margin:2.6mm 0 .6mm}
+.toc .e{display:flex;align-items:baseline;gap:2mm;padding:.45mm 0;border-bottom:.5pt solid var(--linie);font-size:8.6pt}
+.toc .e .n{font:500 7.4pt "JetBrains Mono";color:var(--grau);width:7mm}
+.toc .e .t{flex:1}
+.toc .e .p{font:500 7.6pt "JetBrains Mono";color:var(--nacht)}
+.toc .e.gesperrt{color:#A5A39E}
+.toc .e.gesperrt .p{color:var(--signal);font-size:6.2pt;letter-spacing:.12em}
+
+/* Leseprobe-Ende und Outro */
+.cta{background:var(--nacht);color:#E8E6E1;padding:24mm 18mm 18mm 26mm}
+.cta .bar{position:absolute;left:14mm;top:24mm;height:150mm;width:1.6pt;background:#1E2630}
+.cta .bar i{position:absolute;left:0;top:0;width:100%;height:var(--fill,30%);background:var(--signal)}
+.cta .k{font:500 7pt "JetBrains Mono";letter-spacing:.24em;color:var(--akzent)}
+.cta h1{color:#F4F1EA;font-size:22pt;font-weight:400;margin:4mm 0 5mm}
+.cta p{color:#C9CDD3;font-size:9.4pt}
+.cta ul{list-style:none;padding:0;margin:4mm 0 6mm}
+.cta li{padding:1.5mm 0 1.5mm 6mm;position:relative;color:#E8E6E1;font-size:9pt;border-bottom:.5pt solid #1E2630}
+.cta li::before{content:"";position:absolute;left:0;top:3mm;width:2.2mm;height:2.2mm;background:var(--akzent);transform:rotate(45deg) scale(.7)}
+.cta .knopf{display:inline-block;background:var(--akzent);color:var(--nacht);font:700 8.4pt "Inter";padding:3.2mm 6mm;border-radius:10mm;margin-top:3mm}
+.cta .klein{font:500 6.8pt "JetBrains Mono";letter-spacing:.12em;color:#7D8794;margin-top:6mm}
+
+.zusammen{break-inside:avoid}
+.checkliste:not(.druck){break-inside:auto}

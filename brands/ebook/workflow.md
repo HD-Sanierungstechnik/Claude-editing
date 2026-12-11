@@ -13,6 +13,8 @@ Zwei Ebenen: **einmal pro Buch** (Kampagne) und **einmal pro Video** (Produktion
 | 6 | Visuelles Konzept | `04-visuell.md` + Lookbook | `scripts/lookbook.py`, Genre-Kit |
 | 7 | Ideen-Backlog | `05-ideen.md`: 20–30 Videoideen mit je 3 Hooks | `formate.md` Hook-Baukasten |
 | 8 | Plan | `06-plan.md`: erste 4 Wochen | Wochenplan aus `strategie.md` |
+| 9 | Buch selbst schreiben (falls kein Manuskript) | `manuskript/*.md` (Namensschema siehe `scripts/build_book.py`) | Claude schreibt, Fakten mit Quellen |
+| 10 | Buch + Leseprobe setzen | `output/books/<slug>/`: PDF, Leseprobe-PDF, Cover, Gumroad-Bilder | `python3 scripts/build_book.py brands/ebook/books/<slug>` |
 **Freigabe durch den Nutzer** nach Schritt 6 (Look) und 8 (Plan).
 
 ## B. Pro Video (12 Schritte)
