@@ -1,12 +1,12 @@
 {
-  "_info": "Dachmarke der E-Books. Konstante Anker: gelten für JEDES Buch. Arbeitsname bis zur Freigabe: Randnotiz.",
-  "name": "Randnotiz",
-  "handle": "@randnotiz",
-  "claim": "Was du dir aus Büchern merken solltest.",
+  "_info": "Dachmarke der E-Books. Konstante Anker: gelten für JEDES Buch. Name entschieden 2026-12-11: READCHARGE.",
+  "name": "READCHARGE",
+  "handle": "@readcharge",
+  "claim": "Lies dich auf.",
   "colors": {
     "papier": "#F2EDE4",
     "tinte": "#141414",
-    "randlinie": "#E5432D",
+    "signal": "#E5432D",
     "grau": "#8A857C"
   },
   "primary": "#141414",
@@ -19,11 +19,11 @@
     "mono": "JetBrains Mono (OFL) – Zahlen, Kicker, Daten"
   },
   "anchors": {
-    "randlinie": "senkrechte Linie in Randnotiz-Rot, 6 px, links am Textblock: Hook-Kicker, Texttafeln, Endcard",
-    "kicker": "oben links in Mono: RANDNOTIZ · Nº 014 · RESSORT",
+    "ladebalken": "senkrechte Linie in Signalrot, 6 px, links am Bildrand; füllt sich von oben nach unten über die Videolänge (= Fortschritt/Aufladen), steht links neben Hook und Texttafeln",
+    "kicker": "oben links in Mono: READCHARGE · Nº 014 · RESSORT",
     "unterstreichung": "Schlüsselwort wird live unterstrichen (Stiftstrich), Farbe = Buch-Akzent",
-    "endcard": "Papier-Hintergrund, Buchcover, ein Satz Nutzen, ein CTA, Randlinie",
-    "soundlogo": "Seite blättert + kurzer Stiftstrich, 0,8 s, nur auf der Endcard"
+    "endcard": "Papier-Hintergrund, voller Ladebalken + \"100 % geladen\", Buchcover, ein Satz Nutzen, ein CTA",
+    "soundlogo": "Seite blättert + kurzer Lade-Ton (aufsteigend), 0,8 s, nur auf der Endcard"
   },
   "captions": {
     "font": "text",
@@ -32,7 +32,7 @@
     "case": "normal (keine Versalien-Untertitel)"
   },
   "cta": {
-    "value": "Folge für mehr Randnotizen.",
+    "value": "Folge und lies dich jeden Tag auf.",
     "soft": "Kommentiere KAPITEL – ich schick dir das erste Kapitel.",
     "direct": "Das ganze Buch: Link in Bio."
   },

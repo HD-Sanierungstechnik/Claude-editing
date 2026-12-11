@@ -31,7 +31,7 @@ Buffer-Auswertung von 11 Mio. TikToks: mehr Posts pro Woche → mehr Views pro P
 | Mi | Die Geschichte hinter … | C |
 | Do | 30-Sekunden-Lektion | B oder E |
 | Fr | Problem → Lösung / Buch-Fokus | E oder A |
-| So | Randnotiz der Woche | Karussell + Story |
+| So | Charge der Woche | Karussell + Story |
 
 ## 5. Launch-Bogen pro Buch (4 Wochen + Evergreen)
 1. **Woche −2 – Problem säen:** Videos zum Problem des Buchs, ohne Buch zu nennen. Kommentare sammeln.
@@ -43,12 +43,12 @@ Neue Bücher starten ihren eigenen Bogen; laufende Kampagnen bleiben unveränder
 
 ## 6. Funnel
 Verkauf über **Gumroad** (entschieden 2026-12-11).
-Video → Profil (Bio: Versprechen + „neue Randnotiz jeden Tag“) → **Gumroad-Profil als Link-Hub** (alle Bücher, nach Ressort sortiert) → Produktseite → Kauf.
+Video → Profil (Bio: Versprechen + „Lies dich auf. Jeden Tag eine Idee aus einem Buch.“) → **Gumroad-Profil als Link-Hub** (alle Bücher, nach Ressort sortiert) → Produktseite → Kauf.
 - **Leseprobe als kostenloses Gumroad-Produkt** (Preis 0 €) je Buch: Gumroad erfasst die E-Mail jedes Downloads → eigene Liste ohne Zusatztool. Kommentar-Keyword „KAPITEL“ → DM mit Link zur Leseprobe.
 - **Die Liste ist das wichtigste Gut der Dachmarke:** jedes neue Buch geht per Gumroad-Mail (Posts/Workflows) an alle bisherigen Käufer und Leseproben-Leser, auch genreübergreifend.
 - **Tracking:** Rabatt- bzw. Angebotscode pro Plattform (z. B. `TT10`, `IG10`, `YT10`) und Gumroad-Analytics nach Referrer; Werte monatlich in `performance.csv` (Spalten link_clicks, leads, sales).
 - **Bündel** (z. B. alle Bücher eines Ressorts) und Upsell nach dem Kauf über Gumroad, sobald es 2+ Bücher gibt.
-- Produktseite im Randnotiz-Look: Cover auf Papier, Inhaltsverzeichnis als Beweis, 3 Erkenntnisse, Leseprobe-Link.
+- Produktseite im READCHARGE-Look: Cover auf Papier, Inhaltsverzeichnis als Beweis, 3 Erkenntnisse, Leseprobe-Link.
 
 ## 7. Community
 - Jede Frage in den Kommentaren in der ersten Stunde beantworten; gute Fragen werden zu „Leser fragen“-Videos.

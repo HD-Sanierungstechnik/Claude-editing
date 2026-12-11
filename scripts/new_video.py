@@ -99,7 +99,7 @@ def main():
 
 ## QC (vor Veröffentlichung)
 - [ ] Hook in der ersten Sekunde, ohne Ton verständlich
-- [ ] Anker: Kicker, Randlinie, Unterstreichung, Endcard, Sound-Logo
+- [ ] Anker: Kicker, Ladebalken, Unterstreichung, Endcard, Sound-Logo
 - [ ] Untertitel korrekt, Safe Zone (oben 250, unten 420, rechts 140 px)
 - [ ] Quelle genannt, Pflichten aus dem Genre-Kit erfüllt
 - [ ] −14 LUFS, True Peak ≤ −1 dB

@@ -37,7 +37,7 @@ Kein Hook-Text in den ersten 1,5 s, sondern das stärkste Bild der Bildwelt + So
 | **Denkfehler Nº** | D | jede Woche |
 | **30-Sekunden-Lektion** | B | 2× pro Woche |
 | **Die Geschichte hinter …** | C | jede Woche |
-| **Randnotiz der Woche** (Story + Karussell) | Zitat + Erklärung | Sonntag |
+| **Charge der Woche** (Story + Karussell) | Zitat + Erklärung | Sonntag |
 | **Leser fragen** | Antwort auf Kommentar (Reply-Video) | wenn Fragen kommen |
 
 ## Stories (Instagram)

@@ -1,21 +1,22 @@
 # Dachmarke – Markenkonzept
 
-> Arbeitsname **Randnotiz** (Name, Handle und Claim stehen nur in `brand.json`; ein Wechsel ändert keine Ordner).
+> Name **READCHARGE** (entschieden 2026-12-11) · Handle @readcharge · Claim „Lies dich auf.“ Name, Handle und Claim stehen nur in `brand.json`.
 
 ## 1. Die Idee in einem Satz
-**Randnotiz ist das, was du in einem guten Buch unterstreichst – als 30-Sekunden-Video.**
+**Doomscrolling saugt dich leer. READCHARGE lädt dich auf: jeden Tag eine Idee aus einem Buch, in 30 Sekunden.**
 Der Account verkauft keine Bücher. Er schenkt jeden Tag eine Erkenntnis, die man jemandem weiterschicken will.
 Die Bücher sind der Ort, an dem es weitergeht.
 
 ## 2. Warum das psychologisch trägt
-| Mechanismus | Wie Randnotiz ihn nutzt |
+| Mechanismus | Wie READCHARGE ihn nutzt |
 |---|---|
 | **Neugierlücke** (Loewenstein) | Jeder Hook öffnet eine Frage, die erst am Ende geschlossen wird. |
 | **Soziale Währung** | Erkenntnisse, mit denen man klug wirkt → werden geteilt (Sends sind auf Instagram ein Top-Signal). |
 | **Reziprozität** | 4 von 5 Posts geben, ohne zu fragen. Wer bekommt, kauft eher. |
-| **Wiedererkennung / Mere Exposure** | Immer dieselben 5 Anker (Randlinie, Kicker, Typo, Endcard, Sound-Logo). Nach 3 Videos erkennt man den Account ohne Namen. |
+| **Wiedererkennung / Mere Exposure** | Immer dieselben 5 Anker (Ladebalken, Kicker, Typo, Endcard, Sound-Logo). Nach 3 Videos erkennt man den Account ohne Namen. |
 | **Serien-Gewohnheit** | Feste Serien mit Namen und Nummer („Denkfehler Nº 12“) – man wartet auf die nächste Folge. |
 | **Autorität ohne Arroganz** | Quellen, Zahlen, ruhige Stimme. Kein Hype, keine Versprechen. |
+| **Aufladen statt Leersaugen** | Der Ladebalken macht den Nutzen sichtbar: Nach 30 s ist man „geladen“, das Gegenteil von Doomscrolling. Fortschrittsanzeigen erhöhen die Bereitschaft, zu Ende zu schauen. |
 | **Identität** | „Ich bin jemand, der Bücher liest und nachdenkt.“ Folgen = Selbstbild. |
 
 ## 3. Positionierung
@@ -43,12 +44,12 @@ Neue Genres = neue JSON-Datei in `genres/`. Bestehende Bücher bleiben unberühr
 - **Wörter, die wir nicht benutzen:** „Geheimnis, das sie dir verschweigen“, „garantiert“, „passiv reich“, „Life-Changing“.
 
 ## 6. Konstant vs. variabel (die 5+5-Regel)
-**5 Anker, die nie wechseln** (Dachmarke): Randlinie · Kicker mit Nummer · Schriftsystem · Papier-Endcard · Sound-Logo.
+**5 Anker, die nie wechseln** (Dachmarke): Ladebalken · Kicker mit Nummer · Schriftsystem · Papier-Endcard · Sound-Logo.
 **5 Regler, die jedes Buch frei setzt** (Kampagne): Akzentfarbe · Farblook/Grading · Bildwelt · Musik · Tempo.
-So sieht ein Trading-Video anders aus als ein Psychologie-Video – und trotzdem erkennt man beide als Randnotiz.
+So sieht ein Trading-Video anders aus als ein Psychologie-Video – und trotzdem erkennt man beide als READCHARGE.
 
 ## 7. Offene Entscheidungen für die Freigabe
-1. Name: **Randnotiz** (Empfehlung) · Denkstoff · Kapitel Eins – Handle-Verfügbarkeit prüft der Nutzer auf den Plattformen.
+1. ~~Name~~ entschieden 2026-12-11: **READCHARGE**. Geprüft: YouTube @readcharge frei, readcharge.com ohne Registereintrag, keine gleichnamige Marke/App per Websuche. Offen beim Nutzer: Instagram, TikTok, Gumroad sichern; DPMA/EUIPO-Recherche vor Markenanmeldung.
 2. ~~Gesicht/Stimme~~ entschieden 2026-12-11: **kein Gesicht, keine eigene Stimme** → siehe „Stimme im Video“ unten.
 3. ~~Verkaufsweg~~ entschieden 2026-12-11: **Gumroad** → siehe `strategie.md` §6.
 

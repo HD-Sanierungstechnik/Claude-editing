@@ -1,4 +1,4 @@
-# E-Book-Dachmarke (Arbeitsname „Randnotiz“)
+# E-Book-Dachmarke READCHARGE
 
 Ein zentraler Account, beliebig viele E-Books aus beliebigen Genres. Jedes Buch hat seinen eigenen Bereich und Look, alle teilen dieselben Marken-Anker.
 

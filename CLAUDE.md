@@ -1,7 +1,7 @@
 # Claude Video Editing – HD Sanierungstechnik + E-Book-Dachmarke
 
 Dieses Repo ist der Schnittplatz für Marketing-Videos (Reels, Shorts, TikTok, Ads) zweier Marken:
-**HD Sanierungstechnik** (Regeln unten) und die **E-Book-Dachmarke** (Arbeitsname „Randnotiz“, alles unter `brands/ebook/`).
+**HD Sanierungstechnik** (Regeln unten) und die **E-Book-Dachmarke** (**READCHARGE**, alles unter `brands/ebook/`).
 Claude schneidet, untertitelt, vertont und exportiert per Befehl.
 
 ## Rohmaterial
