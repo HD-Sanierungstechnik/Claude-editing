@@ -23,6 +23,7 @@ const defaults: ReelProps = {
   cta: {title: 'Kostenlose Schadensanalyse', subtitle: 'Link in Bio', durationSec: 3},
   brand: {primary: '#0B3C5D', accent: '#FFD400', textColor: '#FFFFFF', logo: null, name: 'HD Sanierungstechnik'},
   captions: {wordsPerChunk: 3, position: 0.68},
+  labels: [{text: '85 % Feuchte', start: 2.0, durationSec: 2.2, x: 0.5, y: 0.38, color: null}],
 };
 
 export const RemotionRoot: React.FC = () => (

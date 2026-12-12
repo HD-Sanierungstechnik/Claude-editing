@@ -12,6 +12,7 @@ Ergebnis:    output/<projekt>_<format>.mp4
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -162,6 +163,29 @@ def get_words(proj, edit, voice_track, force):
         return []
 
 
+def resolve_labels(edit, words):
+    """Fakten-Labels: Zeitpunkt aus `at` (Sekunden) oder aus dem gesprochenen `word`."""
+    norm = lambda w: re.sub(r"[^\w]", "", w.lower())
+    out = []
+    for l in edit.get("labels", []):
+        start = l.get("at")
+        if start is None and l.get("word"):
+            hits = [w["start"] for w in words if norm(w["text"]) == norm(l["word"])]
+            n = int(l.get("occurrence", 1))
+            if len(hits) < n:
+                print(f"⚠ Label „{l['text']}“: Wort „{l['word']}“ ({n}. Vorkommen) nicht in words.json, übersprungen")
+                continue
+            start = hits[n - 1]
+        if start is None:
+            print(f"⚠ Label „{l.get('text')}“ ohne `word` oder `at`, übersprungen")
+            continue
+        out.append({
+            "text": l["text"], "start": float(start), "durationSec": float(l.get("durationSec", 2.0)),
+            "x": float(l.get("x", 0.5)), "y": float(l.get("y", 0.38)), "color": l.get("color"),
+        })
+    return out
+
+
 def find_browser():
     if os.environ.get("REMOTION_BROWSER"):
         return os.environ["REMOTION_BROWSER"]
@@ -192,6 +216,7 @@ def render_remotion(proj, edit, fmt, W, H, mixed, words, out):
         "cta": edit.get("cta"),
         "brand": brand,
         "captions": {"wordsPerChunk": caps["wordsPerChunk"], "position": caps["position"]},
+        "labels": resolve_labels(edit, words),
     }
     props_file = job / "props.json"
     props_file.write_text(json.dumps(props, ensure_ascii=False, indent=1))

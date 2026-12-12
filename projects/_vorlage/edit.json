@@ -12,6 +12,9 @@
     {"file": "assets/sfx/whoosh.mp3", "at": 8.3, "volume": 0.8}
   ],
   "hook": {"text": "Was steckt hinter dieser Wand?", "durationSec": 2.5},
+  "labels": [
+    {"text": "85 % Feuchte", "word": "feuchtigkeit", "y": 0.38, "durationSec": 2.2, "_warum": "Messwert genau auf dem Wort"}
+  ],
   "highlight": ["schimmel", "feuchtigkeit", "trocken"],
   "captions": {"enabled": true, "wordsPerChunk": 3},
   "cta": {"title": "Kostenlose Schadensanalyse", "subtitle": "Link in Bio", "durationSec": 3},
