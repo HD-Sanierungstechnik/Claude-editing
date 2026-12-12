@@ -45,6 +45,7 @@ Einmalig: `pip install -r requirements.txt` und `cd remotion && npm ci`
 
 - Steuerdatei: `projects/<p>/edit.json` (Beispiel mit allen Feldern in `projects/_vorlage/`).
 - Untertitel landen in `projects/<p>/words.json`. Fehler dort von Hand korrigieren, danach wird nicht neu erkannt (`--retranscribe` erzwingt es).
+- `labels`: Fakten-Labels mit Einheit („85 % Feuchte“), ploppen auf dem gesprochenen Wort ein (`word`, sonst `at` in s). Ablauf für Erklär-Videos: Skill `erklaer-short`.
 - `highlight`: Wörter, die gelb erscheinen (Zahlen automatisch). Gut für Schmerz- und Nutzenwörter.
 - Marke: `assets/brand/brand.json` (Farben, Logo-Pfad z. B. `assets/brand/logo.png`).
 - Nach dem Rendern Kontaktbogen prüfen: `ffmpeg -i output/X.mp4 -vf "fps=1,scale=270:-1,tile=6x3" -frames:v 1 check.png`
