@@ -10,6 +10,8 @@ Claude kopiert sie mit sprechendem Namen nach `input/raw/` (Typ per `ffprobe` pr
 ## Ordner
 - `input/raw/` – Rohclips (Baustelle, Interviews, Vorher/Nachher)
 - `input/broll/` – Zusatzmaterial (Details, Drohne, Werkzeug)
+- `input/referenz/` – Vorbild-Videos zum Analysieren (nur lernen, nie verwenden)
+- `knowledge/` – Wissensbasis (Techniken, Werkzeuge, mit Quelle und Datum)
 - `assets/brand/` – Logo, Farben, Endcard
 - `assets/music/`, `assets/sfx/` – Musik und Soundeffekte (Epidemic Sound)
 - `assets/fonts/` – Schriften
@@ -17,6 +19,7 @@ Claude kopiert sie mit sprechendem Namen nach `input/raw/` (Typ per `ffprobe` pr
 - `output/` – fertige Exporte (nicht im Git)
 
 ## Ablauf pro Video
+0. Gibt es ein Vorbild-Video? Mit Skill `referenz-analyse` zerlegen und Erkenntnisse in den Brief übernehmen.
 1. Brief in `projects/<datum>-<thema>/brief.md`: Ziel, Zielgruppe, Plattform, Kernbotschaft, CTA.
 2. Rohmaterial sichten, beste Momente als Schnittliste notieren (Zeitstempel + Grund).
 3. Rohschnitt → Untertitel → Musik/SFX → Branding → Export.
@@ -36,6 +39,7 @@ Einmalig: `pip install -r requirements.txt` und `cd remotion && npm ci`
 | Fertiges Video | `python3 scripts/build.py projects/<p>` → `output/<p>_9x16.mp4` |
 | Anderes Format | `python3 scripts/build.py projects/<p> --format 4:5` |
 | Vorlage live ansehen | `cd remotion && npm run studio` |
+| Referenzvideo zerlegen | `rea-video decompose input/referenz/x.mp4 -o output/referenz/x --lang en` (Ablauf: Skill `referenz-analyse`) |
 
 `build.py` macht: Segmente schneiden + aufs Format bringen (`reframe`: `blur` = unscharfer Hintergrund, `crop` mit `focus`), Fotos mit langsamem Zoom, Musik geduckt unter Sprache, Soundeffekte, Lautheit −14 LUFS, Untertitel (Whisper, Deutsch), dann Remotion: Hook-Text oben, animierte Wort-Untertitel, Endcard mit pulsierendem CTA-Button.
 

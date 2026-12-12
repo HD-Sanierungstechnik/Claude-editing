@@ -1,1 +1,3 @@
 faster-whisper>=1.2
+# Referenzvideos rückwärts analysieren (Skill: .claude/skills/rea-video, Doku: knowledge/rea-video.md)
+rea-video[ocr] @ git+https://github.com/JuneYaooo/rea-video@79840bd201216ffa040a9ac93d4eaf1a0cda0266
