@@ -22,3 +22,6 @@ projects/*/build/
 remotion/public/jobs/
 remotion/public/brand/
 projects/test-*/
+
+# Schlüssel (z. B. GEMINI_API_KEY für rea-video)
+.env
