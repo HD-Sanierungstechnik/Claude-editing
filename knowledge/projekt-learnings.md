@@ -37,3 +37,12 @@
 - KI-Voiceover ohne Hugging Face: Kokoro ONNX von GitHub-Releases; Wortzeiten per DTW gegen einzeln synthetisierte Wörter.
 - three.js in Remotion: Texturen async → nach Laden `advance()` aufrufen, erst dann `continueRender`; Render mit `--gl=swangle`. Nebel mit der Kamera mitziehen, sonst wird das Objekt beim Rückzug dunkel.
 - Epidemic Downloads brauchen Host `audiocdn.epidemicsound.com` in der Netzwerk-Allowlist.
+
+## 2026-12-12 · TNS Reel „Striker“ (Blender-Buch)
+- Prominente als „What if“-Aufhänger: nie echte Person (Name, Gesicht, Nummer, Doppelgänger) ohne Erlaubnis; Archetyp („the world's best striker“) mit Silhouetten trägt die Idee genauso.
+- Musik-Drop exakt auf den Ballkontakt legen (Kick-SFX + Drop auf demselben Frame) = stärkster Moment im ersten Drittel.
+- Blender per pip (`bpy` 5.3, Python 3.13) läuft headless in der Cloud: Cycles CPU, 20 Samples + OIDN, 1080×1920 ≈ 16 s/Frame auf 4 Kernen (261 Frames ≈ 70 min, im Hintergrund rendern).
+- bpy-Falle: `primitive_cube_add` bringt eine eigene UV-Map mit. Eigene UV-Ebene anlegen reicht nicht, die Textur nutzt die aktive Render-UV → alte UV-Ebenen löschen oder `active_render = True`, sonst erscheint statt des Covers ein Farbverlauf.
+- Buch-Cover in Cycles: Coat 0 und `Specular IOR Level` ≈ 0,25, Key neutral statt warm, sonst wird ein schwarzes Cover braun.
+- Gegenlicht macht einen hellen Fleck auf glänzendem Boden vor der Kamera: Light Linking (`light.light_linking.receiver_collection` = nur Buchteile) statt Spread/Umpositionieren.
+- Seitenrichtung three.js → Blender: (x, y, z) → (x, −z, y); nach der Übertragung Rücken-/Schnittseite im Testbild prüfen (war gespiegelt).

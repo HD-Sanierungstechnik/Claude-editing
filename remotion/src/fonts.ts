@@ -33,6 +33,8 @@ load(TEXT, 'fonts/Inter-SemiBold.woff2');
 export const DISPLAY = 'NoirDisplay';
 export const DISPLAY_SB = 'NoirDisplaySemi';
 export const DISPLAY_R = 'NoirDisplayRegular';
+export const DISPLAY_L = 'NoirDisplayLight';
 load(DISPLAY, 'fonts/InterDisplay-Medium.woff2');
 load(DISPLAY_SB, 'fonts/InterDisplay-SemiBold.woff2');
 load(DISPLAY_R, 'fonts/InterDisplay-Regular.woff2');
+load(DISPLAY_L, 'fonts/InterDisplay-Light.woff2');

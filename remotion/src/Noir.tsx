@@ -1,5 +1,5 @@
 import {AbsoluteFill, Easing, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {DISPLAY, DISPLAY_R, DISPLAY_SB, MONO} from './fonts';
+import {DISPLAY, DISPLAY_L, DISPLAY_R, DISPLAY_SB, MONO} from './fonts';
 import {ReelProps, Word} from './types';
 
 // NOIR v2 – Cinematic-Dark-Luxury-Vorlage (zuerst für THE TRADER'S NORTH STAR, Reel „the edge“).
@@ -74,8 +74,8 @@ const AdLabel: React.FC<{text: string}> = ({text}) => (
 );
 
 /** CTA unter dem Buch: ruhig, viel Luft, keine Effekte. */
-const Cta: React.FC<{lead: string; word: string; offer: string; accent: string; wordAt: number; offerAt: number}> = (
-  {lead, word, offer, accent, wordAt, offerAt},
+const Cta: React.FC<{lead: string; word: string; offer: string; accent: string; wordAt: number; offerAt: number; wide?: boolean}> = (
+  {lead, word, offer, accent, wordAt, offerAt, wide},
 ) => {
   const frame = useCurrentFrame();
   const {fps, height} = useVideoConfig();
@@ -84,11 +84,14 @@ const Cta: React.FC<{lead: string; word: string; offer: string; accent: string; 
   const c = interpolate(frame, [offerAt * fps, offerAt * fps + 14], [0, 1], {...clamp, easing: ease});
   return (
     <div style={{position: 'absolute', top: height * 0.585, left: 0, right: 0, textAlign: 'center'}}>
-      <div style={{fontFamily: DISPLAY_R, fontSize: 44, color: GREY, opacity: a, transform: `translateY(${(1 - a) * 10}px)`}}>{lead}</div>
-      <div style={{fontFamily: DISPLAY_SB, fontSize: 132, letterSpacing: '0.07em', color: WHITE, marginTop: 4, opacity: b,
+      <div style={{fontFamily: wide ? DISPLAY_L : DISPLAY_R, fontSize: wide ? 34 : 44, letterSpacing: wide ? '0.3em' : 0,
+        textTransform: wide ? 'uppercase' : 'none', color: GREY, opacity: a, transform: `translateY(${(1 - a) * 10}px)`}}>{lead}</div>
+      <div style={{fontFamily: wide ? DISPLAY_L : DISPLAY_SB, fontSize: wide ? 92 : 132, letterSpacing: wide ? '0.2em' : '0.07em',
+        textTransform: wide ? 'uppercase' : 'none', paddingLeft: wide ? '0.2em' : 0, color: WHITE, marginTop: 4, opacity: b,
         transform: `translateY(${(1 - b) * 14}px)`}}>{word}</div>
       <div style={{width: interpolate(b, [0, 1], [0, 96]), height: 3, borderRadius: 2, background: accent, margin: '18px auto 30px'}} />
-      <div style={{fontFamily: DISPLAY_R, fontSize: 40, color: 'rgba(240,240,236,0.78)', lineHeight: 1.35, padding: '0 150px',
+      <div style={{fontFamily: wide ? DISPLAY_L : DISPLAY_R, fontSize: wide ? 30 : 40, letterSpacing: wide ? '0.24em' : 0,
+        textTransform: wide ? 'uppercase' : 'none', color: 'rgba(240,240,236,0.78)', lineHeight: 1.35, padding: wide ? '0 90px' : '0 150px',
         textWrap: 'balance', opacity: c, transform: `translateY(${(1 - c) * 10}px)`}}>{offer}</div>
     </div>
   );
@@ -115,7 +118,7 @@ export const NoirReel: React.FC<ReelProps> = (props) => {
       {cta ? (
         <Sequence from={Math.round(ctaAt * fps)} durationInFrames={durationInFrames - Math.round(ctaAt * fps)} layout="none">
           <Cta lead={cta.lead ?? 'Comment'} word={cta.subtitle} offer={cta.offer ?? ''} accent={accent}
-            wordAt={cta.wordAt ?? 0.5} offerAt={cta.offerAt ?? 1.4} />
+            wordAt={cta.wordAt ?? 0.5} offerAt={cta.offerAt ?? 1.4} wide={cta.wide} />
         </Sequence>
       ) : null}
       {props.kicker ? <AdLabel text={props.kicker} /> : null}
