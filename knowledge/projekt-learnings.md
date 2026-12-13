@@ -54,3 +54,12 @@
 - bpy-Armwinkel: Euler XYZ, x = Arm nach vorn heben, danach z dreht nach innen (rechter Arm +z, linker −z). Hände am Kopf: Schulter 155°, Ellbogen 105°, z ±38°.
 - „Rich“-Enden der Trading-Referenzen (Geld, Autos) nicht übernehmen: Ersatz-Payoff = Status/Ruhe („THE CALM TRADER“, Tage mit eingehaltenen Regeln).
 - Epidemic EditRecording mit `requiredRegionsAtOffsets` kann ohne Ergebnis enden (`edit: null`). Dann Volltrack laden und selbst auf Taktgrenzen schneiden (Takt = 60/BPM × 4), 12 ms Überblendung.
+
+## 2026-12-13 · TNS Reel „Grandma took my mouse“ (Blender, Pixar-ähnliche Figuren)
+- Comedy-Kurzfilm statt Motivationsspruch: Gegensatz-Figur (Oma mit Strickzeug) löst das Problem des Zielkunden in 4 Handgriffen (Maus nehmen, löschen, zwei Linien, ein Klick). Das Buch ist die Pointe („where did you learn that?“), nicht die Werbung. Ergebnis des Trades bewusst offen lassen (Bildschirm aus, sie strickt weiter) → keine Gewinnaussage nötig.
+- Pixar-Look ohne KI-Generator: Figuren aus Grundkörpern (Kugeln mit Subdivision, Bevel-Quader, Bezier-Röhren), große Augen mit Coat-Sklera, Lider als Halbkugel-Schalen (Rotation = Lidschluss), Lippe als Bezier mit verschiebbaren Mundwinkeln, SSS-Haut, Sheen-Stoffe. AgX „Medium High Contrast“, Belichtung −1,2 bis −1,5, sonst wirken die Farben ausgewaschen.
+- Arme per eigener Zweigelenk-IK (Schulter-Euler aus Ober-/Unterarmrichtung + Pol-Vektor, Ellbogen = −(π − Innenwinkel)) statt Winkel raten: Hand landet zuverlässig auf Maus, Tasse, Buch.
+- Requisit zur Kamera ausrichten (Buch mit `to_track_quat("Y","Z")` auf die Kamera drehen, Hand per IK an die Kante) ist robuster als es an das Handgelenk zu hängen.
+- Vertikales 9:16 ist schmal: Zwei Figuren in einem Bild nur, wenn sie aus Kamerasicht < 25° auseinander stehen; sonst Möbel verschieben oder Kamera erhöht von vorn über die Monitore.
+- Rendern auf Zweien (jedes 2. Frame, nur innerhalb einer Einstellung, damit Schnitte framegenau bleiben) halbiert die Zeit; bei stilisierten Figuren fällt das kaum auf. 540×960, 16 Samples + OIDN ≈ 20 s/Frame auf 4 Kernen, mit Lanczos + leichter Unschärfemaske auf 1080×1920.
+- Farbdramaturgie trägt die Geschichte: Chaos = rotes flackerndes Monitorlicht; nach dem Aufräumen warmes Lampenlicht und ruhige Bildschirme.
