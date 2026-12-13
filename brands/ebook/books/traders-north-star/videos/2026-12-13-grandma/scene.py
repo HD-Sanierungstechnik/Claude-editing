@@ -128,6 +128,43 @@ def point(name, loc, col, energy, r=0.1):
     return o
 
 
+SCULTA = HERE / "sculta"
+_glb_cache = {}
+
+
+def sculta_part(name, glb, loc=(0, 0, 0), rotz=0.0, parent=None):
+    """Mit Sculta gebautes Requisit (sculta/*.sculta → *.glb) laden, unter ein Empty hängen."""
+    if glb not in _glb_cache:
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=str(SCULTA / glb))
+        new = [o for o in bpy.data.objects if o not in before]
+        for o in new:
+            for c in list(o.users_collection):
+                c.objects.unlink(o)
+        _glb_cache[glb] = new
+    root = empty(name, loc, parent)
+    root.rotation_euler = (0, 0, rotz)
+    src = _glb_cache[glb]
+    tops = [o for o in src if o.parent is None or o.parent not in src]
+    mapping = {}
+    for o in src:
+        cp = o.copy()
+        if o.data is not None:
+            cp.data = o.data
+        sc.collection.objects.link(cp)
+        mapping[o] = cp
+    for o in src:
+        cp = mapping[o]
+        if o in tops:
+            cp.parent = root
+            cp.matrix_parent_inverse.identity()
+        else:
+            cp.parent = mapping[o.parent]
+        for p in cp.data.polygons if cp.type == "MESH" else []:
+            p.use_smooth = False
+    return root
+
+
 # ------------------------------------------------------------------ Set
 WOOD = mat("wood", (0.33, 0.17, 0.08), 0.45, coat=0.3)
 WOOD_D = mat("wood_d", (0.16, 0.08, 0.04), 0.4, coat=0.4)
@@ -178,10 +215,7 @@ for i, c in enumerate([(0.75, 0.6, 0.3), (0.1, 0.2, 0.3)]):
 
 # Schreibtisch
 DY = -0.78
-rbox("desk_top", (1.9, 0.7, 0.045), (0, DY, 0.74), DESK, sub=0, bevel=0.01)
-for sx in (-1, 1):
-    for sy in (-1, 1):
-        rbox(f"desk_leg{sx}{sy}", (0.045, 0.045, 0.72), (sx * 0.9, DY + sy * 0.3, 0.36), BLACK, sub=0, bevel=0.005)
+sculta_part("desk", "desk.glb", (0, DY, 0))
 
 screens = {}
 
@@ -189,11 +223,9 @@ screens = {}
 def monitor(name, x, y, rotz):
     root = empty(name, (x, y, 0.76))
     root.rotation_euler = (0, 0, rotz)
-    rbox(f"{name}_foot", (0.22, 0.16, 0.015), (0, 0, 0.008), BLACK, root, sub=0, bevel=0.004)
-    rbox(f"{name}_arm", (0.04, 0.03, 0.26), (0, 0.02, 0.14), BLACK, root, sub=0, bevel=0.005)
-    rbox(f"{name}_bezel", (0.66, 0.03, 0.39), (0, 0.0, 0.33), BLACK, root, sub=0, bevel=0.008)
+    sculta_part(f"{name}_body", "monitor.glb", (0, 0, 0), 0.0, root)
     m, tex = img_node_mat(f"{name}_scr", SCR / "spag_10.png", emit=2.2)
-    plane(f"{name}_screen", 0.63, 0.355, (0, 0.016, 0.33), m, rot=(0, 0, R(180)), parent=root)
+    plane(f"{name}_screen", 0.63, 0.355, (0, 0.0095, 0.33), m, rot=(0, 0, R(180)), parent=root)
     screens[name] = tex
     return root
 
@@ -202,11 +234,8 @@ mon_c = monitor("monC", 0, -0.98, 0)
 mon_l = monitor("monL", -0.68, -0.86, R(-28))
 mon_r = monitor("monR", 0.68, -0.86, R(28))
 # Tastatur, Maus, Tasse, Energy-Dosen (Chaos)
-rbox("keyboard", (0.42, 0.13, 0.02), (-0.08, -0.6, 0.772), BLACK, sub=0, bevel=0.006)
-for i in range(4):
-    rbox(f"keys{i}", (0.39, 0.022, 0.006), (-0.08, -0.65 + i * 0.03, 0.784), mat(f"keyc{i}", (0.15, 0.15, 0.18), 0.6),
-         sub=0, bevel=0.002)
-mouse = sphere("mouse", 0.035, (0.28, -0.6, 0.772), BLACK, scale=(0.9, 1.5, 0.55), sub=1)
+sculta_part("keyboard", "keyboard.glb", (-0.08, -0.6, 0.7625))
+mouse = sculta_part("mouse", "mouse.glb", (0.28, -0.6, 0.767))
 pad = rbox("mousepad", (0.26, 0.22, 0.004), (0.28, -0.62, 0.765), mat("pad", (0.1, 0.12, 0.2), 0.8), sub=0, bevel=0)
 CAN = mat("can", (0.1, 0.85, 0.3), 0.3, metal=0.8)
 for i, (x, y) in enumerate([(-0.6, -0.55), (-0.52, -0.62), (0.62, -0.58)]):
@@ -310,9 +339,8 @@ for side in "LR":
     needles.append(n)
 knit = rbox("knit", (0.11, 0.015, 0.08), (0.03, -0.05, -0.13), YARN, oma.arm["L"][2], rot=(0, 0, R(30)), sub=1, bevel=0.008)
 cup = empty("cup", (0, -0.04, -0.09), oma.arm["R"][2])
-cyl("cup_body", 0.04, 0.075, (0, 0, 0), CERAMIC, cup, verts=32)
-cyl("cup_tea", 0.036, 0.002, (0, 0, 0.032), mat("tea", (0.35, 0.15, 0.04), 0.05), cup, verts=32)
-torus("cup_handle", 0.022, 0.006, (0.045, 0, 0.0), CERAMIC, cup, rot=(R(90), 0, 0))
+sculta_part("cup_model", "teacup.glb", (0, 0, 0), 0.0, cup)
+cyl("cup_tea", 0.037, 0.002, (0, 0, 0.026), mat("tea", (0.35, 0.15, 0.04), 0.05), cup, verts=32)
 cup_rest = V((0.75, -0.62, 0.8))  # Abstellposition (Weltkoordinaten)
 book = empty("bookp", (0, 0, 0))
 BW, BH, BD = 0.15, 0.225, 0.022

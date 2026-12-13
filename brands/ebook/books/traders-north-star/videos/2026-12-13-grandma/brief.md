@@ -36,11 +36,12 @@ Farbdramaturgie: Chaos = rotes, flackerndes Monitorlicht, kalt; nach dem Aufräu
 - **Musik:** „Pet Detective“ (Stationary Sign), Track 135e6f1b-ec34-42f1-a72e-a6f60f5be56f, 0–5,6 s · „by the fireplace“ (baegel), Track 141c9de2-074b-41b1-88d7-8f11ee265cb6, ab 10,0 s.
 - **SFX:** Mouse Clicks 567a2f36-50b7-4f28-8ce0-cf116f931be6, Mouse Button Click 2063f065-225b-4965-9f1d-61c88f9404e9, Record Scratch 08 663d9cdd-37fc-41cd-9a1a-3d6391eddaba, Tea Cup & Saucer e285a2e3-2dd9-4166-8667-22b3ac797558; aus früheren Projekten: Clock Tick, Shimmer, Whoosh Impact, Boom Dark Low Hit.
 - **Schrift:** Inter Display Black / Inter SemiBold (OFL).
-- **3D:** Figuren, Wohnzimmer und Charts komplett selbst gebaut (Blender 5.3 per Python). Buchpräsentation = Blender-Render aus dem Striker-Reel mit dem aktuellen Cover.
+- **3D:** Figuren, Wohnzimmer und Charts komplett selbst gebaut (Blender 5.3 per Python). Harte Requisiten (Monitore, Maus, Tastatur, Schreibtisch, Teetasse) mit **Sculta** 0.4.6 (Open Source, GPL-3.0, `npm i sculta-3d`) als Skripte in `sculta/*.sculta` → `.glb`, in Blender importiert. Buchpräsentation = Blender-Render aus dem Striker-Reel mit dem aktuellen Cover.
 
 ## Bauen
 ```
 D=brands/ebook/books/traders-north-star/videos/2026-12-13-grandma
+for p in monitor mouse keyboard teacup desk; do npx -y sculta-3d eval --scene --out $D/sculta/$p.glb $D/sculta/$p.sculta; done   # Requisiten
 python3 $D/gen_screens.py                                              # Monitor-Inhalte
 python3 $D/scene.py --range 0 22.6 --step 2 --out $D/build/frames --samples 16 --res 540   # ~20 s/Frame, 339 Frames
 python3 $D/comp.py                                                     # → output/2026-12-13-grandma_9x16.mp4
