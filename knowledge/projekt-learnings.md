@@ -46,3 +46,11 @@
 - Buch-Cover in Cycles: Coat 0 und `Specular IOR Level` ≈ 0,25, Key neutral statt warm, sonst wird ein schwarzes Cover braun.
 - Gegenlicht macht einen hellen Fleck auf glänzendem Boden vor der Kamera: Light Linking (`light.light_linking.receiver_collection` = nur Buchteile) statt Spread/Umpositionieren.
 - Seitenrichtung three.js → Blender: (x, y, z) → (x, −z, y); nach der Übertragung Rücken-/Schnittseite im Testbild prüfen (war gespiegelt).
+
+## 2026-12-13 · TNS Reel „PS2 Game“ (Blender, Spiel-HUD)
+- Viral-Format „If my X was a PS2 game“: Story als Level erzählen (LEVEL 1, GAME OVER?, NEW ITEM ACQUIRED, SKILL UNLOCKED, LEVEL COMPLETE). Das Produkt wird zum Item, das die Wende bringt – Produktplatzierung ohne Werbegefühl.
+- PS2-Look günstig: in 360×640 rendern (Cycles 12 Samples ≈ 2,5 s/Frame auf 4 Kernen), Farbtiefe 5 Bit/Kanal mit 4×4-Bayer-Dither, dann Nearest-Upscale ×3, jede dritte Zeile 7 % dunkler. Texturen mit `interpolation = "Closest"`, flache Schattierung, Figur aus Quadern mit Pivot-Empties (Schulter/Ellbogen/Hüfte/Knie) statt Rig.
+- Gesichter als 64×64-PNG mit Alpha auf einer Ebene vor dem Kopf; Ausdruck (stress/sad/focus/smile) pro Shot tauschen = sofort lesbare Emotion.
+- bpy-Armwinkel: Euler XYZ, x = Arm nach vorn heben, danach z dreht nach innen (rechter Arm +z, linker −z). Hände am Kopf: Schulter 155°, Ellbogen 105°, z ±38°.
+- „Rich“-Enden der Trading-Referenzen (Geld, Autos) nicht übernehmen: Ersatz-Payoff = Status/Ruhe („THE CALM TRADER“, Tage mit eingehaltenen Regeln).
+- Epidemic EditRecording mit `requiredRegionsAtOffsets` kann ohne Ergebnis enden (`edit: null`). Dann Volltrack laden und selbst auf Taktgrenzen schneiden (Takt = 60/BPM × 4), 12 ms Überblendung.
