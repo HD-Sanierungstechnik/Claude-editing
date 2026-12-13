@@ -65,6 +65,11 @@ def caption(layer, lines, y, t0, t, t1=None, size=96, dur=0.22):
     out = 1.0 if t1 is None else clamp((t1 - t) / 0.08)
     sc = 0.55 + 0.45 * k
     f = font(BLACK, size)
+    _d = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+    wmax = max(_d.textlength(" ".join(w for w, _ in ws), font=f) for ws in lines)
+    if wmax > 940:  # nie über den Bildrand
+        size = int(size * 940 / wmax)
+        f = font(BLACK, size)
     st = max(6, size // 11)
     lh = int(size * 1.08)
     tmp = Image.new("RGBA", (W, lh * len(lines) + 80), (0, 0, 0, 0))
@@ -150,7 +155,8 @@ def overlay(t):
     # Hook oben: offene Schleife
     caption(Lr, [L("THEY SAID TRADING"), [("IS", WHITE), ("GAMBLING...", RED)]], 440, 0.0, t, 2.3, size=92, dur=0.0001)
     for t0, t1, words in CHUNKS:
-        caption(Lr, [words], Y_LOW, t0, t, t1, size=104, dur=0.16)
+        y = 860 if 15.35 <= t0 < 17.7 else Y_LOW  # Kalender-Einstellung: Gesicht unten frei lassen
+        caption(Lr, [words], y, t0, t, t1, size=104, dur=0.16)
     # Buch
     caption(Lr, [L("THE TRADER'S"), L("NORTH STAR", YEL)], 1330, 23.75, t, 26.45, size=84, dur=0.2)
     cta(Lr, t, 26.6)

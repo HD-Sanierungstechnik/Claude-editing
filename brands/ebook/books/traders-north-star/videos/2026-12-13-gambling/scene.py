@@ -822,7 +822,7 @@ def s2_girl(t, u):
     classroom(t, skip=("girl",))
     teacher_stand(TPOS)
     student(girl, "girl", E("calm", "happy", (t - 2.3) / 0.4), look=(8, 4), head=(-6, 0, 10),
-            raise_r=clamp((t - 2.25) / 0.35), blink=blink_at(t, [3.05]), t=t)
+            raise_r=clamp((t - 1.95) / 0.35), blink=blink_at(t, [3.05]), t=t)
     bpy.context.view_layer.update()
     hc = girl.hc.matrix_world.translation
     p = hc + V((0.55, -1.7, 0.0)) + V((-0.03, 0.12, 0)) * u
@@ -837,7 +837,7 @@ def s3_boy(t, u):
     classroom(t, skip=("boy",))
     teacher_stand(TPOS)
     student(boy, "boy", E("calm", "proud", (t - 3.35) / 0.3), look=(-8, 4), head=(-6, 0, -10),
-            raise_r=clamp((t - 3.3) / 0.3), blink=blink_at(t, [4.0]), t=t)
+            raise_r=clamp((t - 3.0) / 0.3), blink=blink_at(t, [4.0]), t=t)
     bpy.context.view_layer.update()
     hc = boy.hc.matrix_world.translation
     p = hc + V((-0.55, -1.7, 0.0)) + V((0.03, 0.12, 0)) * u
@@ -905,7 +905,7 @@ def s7a_shock(t, u):
     bpy.context.view_layer.update()
     hc = milo.hc.matrix_world.translation
     fwd = Wd(milo, (0, -1, 0)).normalized()
-    p = hc + fwd * lerp(1.05, 0.85, ease_out(u * 3)) + V((0.08, 0, 0.02))
+    p = hc + fwd * lerp(0.84, 0.7, ease_out(u * 3)) + V((0.08, 0, 0.02))
     set_cam(p, hc + V((0.03, 0, -0.06)), 30, fstop=2.4, focus=hc + fwd * 0.17, roll=-5)
 
 
@@ -950,7 +950,7 @@ def s10_days(t, u):
     props()
     milo_at_desk(t, E("focus", "calm", (t - 16.4) / 0.4), look=(0, 0), lean=6, mouse_hand=True,
                  blink=blink_at(t, [16.0, 17.2]))
-    set_cam(lerp((-0.32, -0.48, 1.46), (-0.28, -0.4, 1.45), sm(u)), (0.55, 1.9, 1.38), 26, fstop=4.0,
+    set_cam(lerp((-0.3, -1.2, 1.82), (-0.26, -1.1, 1.78), sm(u)), (0.4, 1.6, 1.05), 22, fstop=5.6,
             focus=(0.1, 0.1, 1.2))
 
 
