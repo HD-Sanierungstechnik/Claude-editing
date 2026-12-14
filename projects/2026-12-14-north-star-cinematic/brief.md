@@ -57,3 +57,10 @@ Loop: Shot 13 endet im Sternenlicht, Shot 1 beginnt im Dunkeln mit Lichtreflex a
 - **Shot 13:** Remotion (`remotion/src/BookReveal.tsx`), echtes Cover, kein KI-Bild, keine verzerrte Schrift.
 - **Schnitt, Grading, Text, Ton:** ffmpeg + Remotion, Musik/SFX über Epidemic Sound.
 - **Typografie:** Inter ExtraLight/Light mit weiter Laufweite (wie das Cover), ein Wort pro Zeile, Inter Display Black nur für den Hook.
+
+## Umsetzung (14.12.2026)
+- Kostenlos, ohne Konten: Keyframes mit Z-Image-Turbo, Bewegung mit FastWan2.2-TI2V-5B (3 Schritte), beides lokal auf der CPU (`scripts/free_gen/cpu/`). Ca. 25–35 Min. pro Clip.
+- Schnitt/Text/Reveal: Remotion `NorthStarCinematic`, Ton `mix.sh`.
+- Musik: „Your Greatest Adversary" – John Utah, ID `4d3ddcfb-47a3-4fad-a06e-49dccb58b821` (126–150 s + Schluss 183 s)
+- SFX: Roulette `7e390403-3fed-45fa-bac6-dd705a0a466a`, Boom `d106e784-e06e-4673-ae48-a36e145a715d`, Klick `78e23a2d-c645-491d-b826-c5ca15d1efdd`, Regen `f990bd2a-08a8-421a-a96f-eddd78adcea1`, Lampe `2b1e7b6c-95db-4060-9f0c-3f9167ab4e96`, Shimmer `59869c0c-1388-480e-b06d-4592db0c3415`
+- Export: `output/2026-12-14-north-star-cinematic_9x16.mp4`, 30 s, 1080×1920, −14 LUFS. Auf der Plattform als KI-generiert kennzeichnen.
