@@ -1,0 +1,13 @@
+{
+  "id": "KAGGLE_USER/tns-wan-i2v",
+  "title": "tns-wan-i2v",
+  "code_file": "wan_i2v.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": ["KAGGLE_USER/tns-keyframes"],
+  "competition_sources": [],
+  "kernel_sources": []
+}
