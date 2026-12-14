@@ -50,7 +50,7 @@ const Scene: React.FC<{ctaSec: number}> = ({ctaSec}) => {
     scene.fog = new THREE.Fog('#050608', 11, 20);
   }, [gl, scene]);
 
-  const W = 1.48;
+  const W = 1.4;
   const H = 2.1;
   const D = 0.085;
   const board = 0.006;
