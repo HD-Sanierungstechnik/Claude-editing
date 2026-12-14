@@ -1,6 +1,7 @@
 import {Composition} from 'remotion';
 import {Reel} from './Reel';
 import {BookReveal} from './BookReveal';
+import {NorthStarCinematic, TOTAL} from './NorthStarCinematic';
 import {ReelProps} from './types';
 
 const defaults: ReelProps = {
@@ -29,6 +30,14 @@ const defaults: ReelProps = {
 
 export const RemotionRoot: React.FC = () => (
   <>
+  <Composition
+    id="NorthStarCinematic"
+    component={NorthStarCinematic}
+    durationInFrames={TOTAL}
+    fps={30}
+    width={1080}
+    height={1920}
+  />
   <Composition
     id="BookReveal"
     component={BookReveal}
