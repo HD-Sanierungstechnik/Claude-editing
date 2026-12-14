@@ -1,5 +1,6 @@
 import {Composition} from 'remotion';
 import {Reel} from './Reel';
+import {BookReveal} from './BookReveal';
 import {ReelProps} from './types';
 
 const defaults: ReelProps = {
@@ -27,6 +28,15 @@ const defaults: ReelProps = {
 };
 
 export const RemotionRoot: React.FC = () => (
+  <>
+  <Composition
+    id="BookReveal"
+    component={BookReveal}
+    durationInFrames={180}
+    fps={30}
+    width={1080}
+    height={1920}
+  />
   <Composition
     id="Reel"
     component={Reel}
@@ -42,4 +52,5 @@ export const RemotionRoot: React.FC = () => (
       height: props.height,
     })}
   />
+  </>
 );
