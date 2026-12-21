@@ -85,11 +85,17 @@ def chartlinie(seed, x0, x1, y, amp, n=90):
 
 
 def cover_html(b, badge=""):
+    badge_html = f'<div class="badge">{escape(badge)}</div>' if badge else ""
+    if b.get("cover_bild"):
+        # Fertiges Cover-Motiv (z. B. vom Kunden geliefert): randlos auf die A5-Seite,
+        # Überstand (2:3 → A5) wird oben im leeren Himmel beschnitten.
+        src = (b["_dir"] / b["cover_bild"]).as_uri()
+        return (f'<section class="voll cover bild"><img class="motiv" src="{src}" alt="{escape(b["titel"])}">'
+                f'{badge_html}</section>')
     t = b["titel"]
     m = re.match(r"(?i)(the trader'?s)\s+(.*)", t)
     oben, gross = (m.group(1).upper(), m.group(2)) if m else ("", t)
     gross_html = "<br>".join(escape(w) for w in gross.split())
-    badge_html = f'<div class="badge">{escape(badge)}</div>' if badge else ""
     return f'''<section class="voll cover">
 <svg class="himmel" viewBox="0 0 148 210" preserveAspectRatio="none">
  <defs><linearGradient id="nh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070A0E"/>
@@ -124,6 +130,8 @@ COVER_CSS = '''
   border-top:.5pt solid #26303B;padding-top:3mm}
 .cover .marke{font:700 8pt "JetBrains Mono";letter-spacing:.32em;color:#E8E6E1}
 .cover .claim{font:400 italic 8.5pt "Fraunces";color:#8A93A0}
+.cover.bild .motiv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.cover.bild .badge{background:none;color:#F4F1EA;border:.6pt solid rgba(244,241,234,.55)}
 .cover .badge{position:absolute;right:12mm;top:16mm;font:700 6.4pt "JetBrains Mono";letter-spacing:.22em;color:#0B0F14;
   background:#3DDC97;padding:1.6mm 3mm;border-radius:5mm}
 '''
@@ -280,12 +288,12 @@ def bilder(b, outdir, tmp):
     # Mockup-Bühne für Gumroad (Querformat 1280x720 und quadratisch 1000x1000)
     for name, (w, h), scale in (("gumroad-cover", (1280, 720), .53), ("gumroad-quadrat", (1000, 1000), .66)):
         cover_img = (outdir / "cover.png").as_uri()
-        stage = f'''<div style="width:{w}px;height:{h}px;background:radial-gradient(ellipse at 70% 30%,#16222E 0%,#0B0F14 62%);
+        stage = f'''<div style="width:{w}px;height:{h}px;background:radial-gradient(ellipse at 70% 30%,{"#101826 0%,#05070A 62%" if b.get("cover_bild") else "#16222E 0%,#0B0F14 62%"});
 position:relative;overflow:hidden;font-family:Inter">
 <svg viewBox="0 0 {w} {h}" style="position:absolute;inset:0">{sterne(5, w, h, 160)}</svg>
 <div style="position:absolute;left:{w*.08}px;top:{h*.5}px;transform:translateY(-50%);width:{w*.44 if w>h else w*.84}px;{'display:none' if w<=h else ''}">
-<div style="font:500 13px 'JetBrains Mono';letter-spacing:.3em;color:#3DDC97;margin-bottom:18px">NEU · E-BOOK · RESSORT GELD</div>
-<div style="font:400 52px/1 Fraunces;color:#F4F1EA;text-transform:uppercase;letter-spacing:-.01em">{escape(b["titel"])}</div>
+<div style="font:500 13px 'JetBrains Mono';letter-spacing:.3em;color:{"#E9C88A" if b.get("cover_bild") else "#3DDC97"};margin-bottom:18px">NEU · E-BOOK · RESSORT GELD</div>
+<div style="{"font:300 46px/1.08 Inter;letter-spacing:.14em" if b.get("cover_bild") else "font:400 52px/1 Fraunces;letter-spacing:-.01em"};color:#F4F1EA;text-transform:uppercase">{escape(b["titel"].replace("'", "’"))}</div>
 <div style="font:300 italic 22px/1.35 Fraunces;color:#B4BCC6;margin-top:18px">{escape(b.get("untertitel",""))}</div>
 <div style="margin-top:26px;font:500 12px 'JetBrains Mono';letter-spacing:.18em;color:#7D8794">12 KAPITEL · CHECKLISTEN · PLAN-VORLAGE</div></div>
 <img src="{cover_img}" style="position:absolute;height:{h*(.84 if w>h else .8)}px;{'right:'+str(w*.09) if w>h else 'left:50%;margin-left:-'+str(h*.8*1748/2480/2)}px;top:50%;
@@ -301,6 +309,7 @@ def main():
     a = ap.parse_args()
     buchdir = (ROOT / a.buch).resolve() if not Path(a.buch).is_absolute() else Path(a.buch)
     b = json.loads((buchdir / "book.json").read_text())
+    b["_dir"] = buchdir
     outdir = ROOT / "output/books" / b["slug"]
     outdir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:

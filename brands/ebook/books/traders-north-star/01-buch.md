@@ -35,5 +35,5 @@
 - „Wenn du eine Regel nur einhältst, wenn sie bequem ist, ist es keine Regel.“
 
 ## Vor dem Verkauf offen
-- Impressum (Name, Anschrift des Anbieters) in `book.json → impressum` eintragen, dann neu setzen.
+- Impressum: Name eingetragen (Louis Heiberger, 2026-12-11); Anschrift fehlt noch (`book.json → impressum`).
 - Preis und Gumroad-Link (`shop_url`) eintragen; der Link erscheint dann als Knopf am Ende der Leseprobe.
