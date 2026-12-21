@@ -1,0 +1,162 @@
+{
+ "_konzept": "Sorge → Erleichterung. Kühler, enger Problemteil mit Push-ins und harten Schnitten; Speed-Ramp in die Enthüllung; Riser → Weißblitz + Impact + Musik-Drop genau auf Problem→Lösung; warme, ruhige Zeitlupe im Ergebnis; Riser auf Endcard mit CTA. Look: Clean Commercial bei 50 % nach Korrektur (vorher kühl, nachher warm).",
+ "format": "9:16",
+ "reframe": "blur",
+ "look": {
+  "name": "commercial",
+  "strength": 0.5
+ },
+ "segments": [
+  {
+   "src": "input/raw/testvideo_9x16.mp4",
+   "in": 0.0,
+   "out": 1.45,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "correct": {
+    "temp": -0.06,
+    "saturation": 0.92
+   },
+   "_warum": "HOOK: Frage sofort im Bild, langsamer Push-in baut Spannung"
+  },
+  {
+   "src": "input/raw/testvideo_9x16.mp4",
+   "in": 1.8,
+   "out": 2.4,
+   "transition": {
+    "type": "whip",
+    "dur": 0.25
+   },
+   "zoom": [
+    1.08,
+    1.0
+   ],
+   "correct": {
+    "temp": -0.06,
+    "saturation": 0.92
+   },
+   "_warum": "Wisch = Ortswechsel hinter die Wand"
+  },
+  {
+   "src": "input/raw/testvideo_9x16.mp4",
+   "in": 2.45,
+   "out": 3.5,
+   "zoom": [
+    1.12,
+    1.12
+   ],
+   "correct": {
+    "temp": -0.06,
+    "saturation": 0.92
+   },
+   "_warum": "Jump-Cut mit Punch-in: Fund wird enger, Tempo steigt"
+  },
+  {
+   "src": "input/raw/testvideo_9x16.mp4",
+   "in": 3.65,
+   "out": 4.8,
+   "transition": {
+    "type": "zoom",
+    "dur": 0.3,
+    "sfx": null
+   },
+   "zoom": [
+    1.0,
+    1.15
+   ],
+   "correct": {
+    "temp": -0.08,
+    "saturation": 0.88,
+    "exposure": -0.02
+   },
+   "_warum": "Zoom ins Problem: Höhepunkt der Sorge"
+  },
+  {
+   "src": "input/raw/testvideo_9x16.mp4",
+   "in": 4.97,
+   "out": 5.42,
+   "correct": {
+    "temp": -0.03
+   },
+   "_warum": "Wende: die Lösung (Zahl bleibt lesbar)"
+  },
+  {
+   "src": "input/raw/testvideo_9x16.mp4",
+   "in": 5.42,
+   "out": 6.45,
+   "ramp": [
+    1.0,
+    2.5
+   ],
+   "motionBlur": true,
+   "_warum": "Speed-Ramp = Zeitraffer der Trocknung, Bewegungsunschärfe"
+  },
+  {
+   "src": "input/raw/testvideo_9x16.mp4",
+   "in": 6.5,
+   "out": 8.3,
+   "speed": 0.6,
+   "smooth": true,
+   "zoom": [
+    1.1,
+    1.0
+   ],
+   "transition": {
+    "type": "flash",
+    "dur": 0.35,
+    "sfx": "impact"
+   },
+   "correct": {
+    "temp": 0.07,
+    "exposure": 0.02
+   },
+   "_warum": "ENTHÜLLUNG auf den Drop: warm, ruhig, Zeitlupe + Pull-out = Erleichterung"
+  }
+ ],
+ "music": {
+  "file": "assets/music/studio-demo_bed.wav",
+  "start": 0,
+  "volume": 0.9,
+  "duck": false,
+  "fadeOut": 1.2,
+  "_quelle": "selbst synthetisiert mit scripts/soundkit.py (lizenzfrei)"
+ },
+ "audio": {
+  "originalVolume": 0.0,
+  "transitionSfx": true
+ },
+ "sfx": [
+  {
+   "file": "riser",
+   "at": 3.1,
+   "volume": 0.55
+  },
+  {
+   "file": "riser",
+   "at": 6.0,
+   "volume": 0.3
+  }
+ ],
+ "sfxLead": {
+  "impact": 0.0
+ },
+ "hook": null,
+ "captions": {
+  "enabled": false
+ },
+ "titles": [
+  {
+   "text": "Problem gelöst.",
+   "from": 5.4,
+   "to": 7.3,
+   "style": "lower"
+  }
+ ],
+ "cta": {
+  "title": "Kostenlose Schadensanalyse",
+  "subtitle": "Link in Bio",
+  "durationSec": 3.5
+ }
+}

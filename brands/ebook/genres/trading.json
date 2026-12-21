@@ -1,0 +1,86 @@
+{
+ "id": "trading",
+ "ressort": "Geld",
+ "titel": "Trading & Finanzen",
+ "stimmung": "Nachtmodus, Konzentration, Kontrolle statt Gier. Ruhig, präzise, leicht bedrohlich.",
+ "palette": {
+  "bg": "#0B0F14",
+  "ink": "#E8E6E1",
+  "akzent": "#3DDC97",
+  "akzent2": "#FF4D4D",
+  "neutral": "#5B6573"
+ },
+ "look": {
+  "name": "dark_luxury",
+  "strength": 0.45
+ },
+ "correct": {
+  "temp": -0.05,
+  "saturation": 0.85,
+  "contrast": 1.06
+ },
+ "typo": {
+  "display": "Fraunces",
+  "zahlen": "JetBrains Mono"
+ },
+ "bildwelt": [
+  "Monitorlicht im dunklen Raum (Hände, Gesicht im Halbschatten)",
+  "Kerzencharts als Grafik, nie als Stock-Screenshot",
+  "Uhr, Kaffee, Notizbuch mit Regeln",
+  "Stadt bei Nacht, Fenster, Regen (Geduld)"
+ ],
+ "vermeiden": [
+  "Lamborghini, Geldscheine, Laptop am Strand",
+  "grüne Pfeile nach oben, Rakete, Gewinnversprechen",
+  "Stock-Trader mit Anzug vor 6 Monitoren"
+ ],
+ "musik": {
+  "stimmung": "dunkel, minimal, pulsierend; Spannung statt Hype",
+  "bpm": [
+   85,
+   110
+  ],
+  "suche": [
+   "dark minimal electronic",
+   "tension pulse",
+   "ambient techno no vocals"
+  ]
+ },
+ "sfx": [
+  "Tastaturanschlag",
+  "tiefer Puls",
+  "Tick",
+  "Glitch dezent"
+ ],
+ "formate": {
+  "D": 0.3,
+  "B": 0.25,
+  "C": 0.2,
+  "E": 0.15,
+  "A": 0.05,
+  "F": 0.05
+ },
+ "hooks": [
+  "Der teuerste Fehler, den fast jeder Anfänger macht…",
+  "Du verlierst nicht wegen der Strategie. Sondern deswegen:",
+  "95 % hören hier auf zu lesen. (Zahl nur mit Quelle!)",
+  "Diese eine Regel hätte mir viel Geld gespart."
+ ],
+ "pflicht": [
+  "Keine Kurs- oder Renditeversprechen, keine konkrete Kauf-/Verkaufsempfehlung (BaFin/ESMA Finfluencer-Factsheet 09.01.2026)",
+  "Fakten und Meinung trennen, Risiko benennen (Trading kann zum Totalverlust führen)",
+  "Buchwerbung klar als Werbung kennzeichnen",
+  "Bildung über Psychologie, Risiko und Prozess statt 'Signale'"
+ ],
+ "tempo": {
+  "schnitt_s": [
+   1.5,
+   2.5
+  ],
+  "uebergaenge": [
+   "cut",
+   "dip",
+   "blur"
+  ]
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "id": "business",
+ "ressort": "Arbeit",
+ "titel": "Business & Unternehmertum",
+ "stimmung": "Klarheit, Entschlossenheit, Insider-Wissen. Modern, kontrastreich, sachlich.",
+ "palette": {
+  "bg": "#F4F4F2",
+  "ink": "#111111",
+  "akzent": "#2D5BFF",
+  "akzent2": "#111111",
+  "neutral": "#9A9A96"
+ },
+ "look": {
+  "name": "corporate",
+  "strength": 0.45
+ },
+ "correct": {
+  "contrast": 1.05
+ },
+ "typo": {
+  "display": "Fraunces",
+  "zahlen": "JetBrains Mono"
+ },
+ "bildwelt": [
+  "Hände am Whiteboard, Skizzen, Zahlen",
+  "Leere Räume, Architektur, Linien",
+  "Fallbeispiele als Typo-Grafik"
+ ],
+ "vermeiden": [
+  "Handschlag-Stock, Business-Lächeln",
+  "Passives-Einkommen-Versprechen"
+ ],
+ "musik": {
+  "stimmung": "vorwärts, minimal, selbstbewusst",
+  "bpm": [
+   100,
+   120
+  ],
+  "suche": [
+   "confident minimal corporate",
+   "driving pulse no vocals"
+  ]
+ },
+ "sfx": [
+  "Marker auf Whiteboard",
+  "Klick",
+  "kurzer Whoosh"
+ ],
+ "formate": {
+  "C": 0.3,
+  "E": 0.25,
+  "B": 0.2,
+  "D": 0.15,
+  "A": 0.05,
+  "F": 0.05
+ },
+ "hooks": [
+  "Diese Firma ist fast pleite gegangen – wegen einer Zahl.",
+  "Der Fehler, den 9 von 10 Gründern machen (mit Quelle)",
+  "Preis erhöhen, Kunden gewinnen? So geht das:"
+ ],
+ "pflicht": [
+  "Keine Einkommensversprechen; Fallbeispiele belegen"
+ ],
+ "tempo": {
+  "schnitt_s": [
+   1.5,
+   2.5
+  ],
+  "uebergaenge": [
+   "cut",
+   "push",
+   "wipe"
+  ]
+ }
+}

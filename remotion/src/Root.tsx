@@ -1,6 +1,9 @@
 import {Composition} from 'remotion';
 import {Reel} from './Reel';
+import {BookReveal} from './BookReveal';
+import {NorthStarCinematic, TOTAL} from './NorthStarCinematic';
 import {ReelProps} from './types';
+import {BookShot} from './BookShot';
 
 const defaults: ReelProps = {
   video: '',
@@ -27,6 +30,32 @@ const defaults: ReelProps = {
 };
 
 export const RemotionRoot: React.FC = () => (
+  <>
+  <Composition
+    id="BookShot"
+    component={BookShot}
+    defaultProps={{ctaSec: 3.2}}
+    durationInFrames={261}
+    fps={30}
+    width={1080}
+    height={1920}
+  />
+  <Composition
+    id="NorthStarCinematic"
+    component={NorthStarCinematic}
+    durationInFrames={TOTAL}
+    fps={30}
+    width={1080}
+    height={1920}
+  />
+  <Composition
+    id="BookReveal"
+    component={BookReveal}
+    durationInFrames={180}
+    fps={30}
+    width={1080}
+    height={1920}
+  />
   <Composition
     id="Reel"
     component={Reel}
@@ -42,4 +71,5 @@ export const RemotionRoot: React.FC = () => (
       height: props.height,
     })}
   />
+  </>
 );

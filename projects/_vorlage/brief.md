@@ -9,7 +9,15 @@
 - **Auflösung / Payoff:**
 - **CTA:**
 - **Musik:** Stimmung, Epidemic-ID
-- **Rohmaterial:** Dateien in input/raw/
+- **Rohmaterial:** Dateien in input/raw/ (Analyse: `analyse/analyse.md`)
+
+## Konzept (vor dem Schnitt, nach Materialanalyse und Wissensbasis)
+- **Videoidee (1 Satz):**
+- **Dramaturgie:** (z. B. Sorge → Arbeit → Erleichterung; wo liegt der Wendepunkt?)
+- **Visueller Stil / Look:** (Look + Stärke, Korrektur vorher/nachher)
+- **Rhythmus:** (Schnittlänge je Teil, wo Tempo, wo Ruhe, Musikwechsel bei …)
+- **Übergänge & Sound-Akzente:** (welche und warum; nicht jeder Schnitt bekommt einen)
+- **Recherche:** (welche Wissensbasis-Einträge / neuen Quellen genutzt)
 
 ## Schnittliste
 | Clip | In | Out | Warum |

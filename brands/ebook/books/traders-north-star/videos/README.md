@@ -1,0 +1,1 @@
+Ein Ordner pro Video (`<datum>-<format>-<thema>/` mit `brief.md`, `edit.json`, `words.json`). Anlegen mit `python3 scripts/new_video.py <buch> <A-F> <thema>`, bauen mit `python3 scripts/build.py <ordner> --qc`.

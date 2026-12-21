@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>READCHARGE Markenkonzept</title>
+<meta name="claude:search" content="Konzept für eine Social-Media-Dachmarke, über die mehrere E-Books verschiedener Genres auf einem Account vermarktet werden. Zeigt Markenidee, visuelle Grundidentität mit Handy-Mockups je Ressort, Videoformate, Content-Strategie, Produktions-Workflow und Ordnerstruktur. Gestaltet wie eine Buchseite mit rotem Ladebalken, der sich über das Video füllt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  Konzept zur Freigabe: ruhig, redaktionell, entscheidungsfähig
+   IDEA   eine Buchseite, die auflädt: Papier, Tinte, roter Ladebalken, Unterstreichungen
+   PICTURE drei Handy-Frames derselben Marke in drei Ressorts (Geld, Kopf, Fokus)
+   COLOUR Papier #F2EDE4, Tinte #141414, Signalrot #E5432D, Ressort-Akzente nur in den Mockups
+   TYPE   Fraunces für Titel, Inter für Text, JetBrains Mono nur in den Video-Mockups (Kicker)
+   LAYOUT Titel oben über voller Breite, darunter die drei Frames; danach Bänder mit roter Linie links */
+:root{color-scheme:light dark;--bg:light-dark(#F2EDE4,#161513);--ink:light-dark(#141414,#EDE8DF);--mute:light-dark(#5f5a52,#a7a196);--rot:#E5432D;--line:light-dark(#d9d2c4,#34312c);--card:light-dark(#fbf8f2,#1f1d1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:600}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:600;margin-bottom:14px}
+h3{font-size:20px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.rand{border-left:6px solid var(--rot);padding-left:clamp(14px,2vw,28px)}
+u{text-decoration:none;background:linear-gradient(var(--rot),var(--rot)) 0 92%/100% 3px no-repeat}
+.lead{font-size:18px;max-width:62ch;color:var(--ink)}
+.small{font-size:14px;color:var(--mute)}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-size:14px;white-space:nowrap}
+nav a{flex:none;color:var(--mute);text-decoration:none}nav a:hover{color:var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:5}}
+.hero{display:grid;gap:28px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,28px);max-width:900px}
+.ph{aspect-ratio:9/16;border-radius:22px;position:relative;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.08),0 18px 40px -24px rgba(0,0,0,.45);container-type:inline-size}
+.ph .k{position:absolute;left:11cqw;top:12cqw;font:500 3.6cqw/1.2 "JetBrains Mono",monospace;letter-spacing:.04em;opacity:.7}
+.ph .lb{position:absolute;left:6.7cqw;top:10cqw;bottom:10cqw;width:1.6cqw;border-radius:1cqw;background:color-mix(in srgb,currentColor 14%,transparent);overflow:hidden}
+.ph .lb i{display:block;width:100%;background:var(--rot);border-radius:1cqw}
+.ph .hk{position:absolute;left:11cqw;right:10cqw;top:21cqw;font:600 8.4cqw/1.08 Fraunces,Georgia,serif}
+.ph .hk b{font-weight:600;background:linear-gradient(var(--a),var(--a)) 0 94%/100% 1.3cqw no-repeat}
+.ph .cap{position:absolute;left:0;right:0;top:64%;text-align:center;font:700 7.4cqw/1.1 Inter,sans-serif}
+.ph .cap i{font-style:normal;color:var(--a)}
+.ph .bar{position:absolute;left:11cqw;right:9cqw;bottom:8cqw;display:flex;justify-content:space-between;font:500 3.2cqw "JetBrains Mono",monospace;opacity:.65}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.phl{font-size:14px;color:var(--mute);margin-top:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:800px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.sw div{border-radius:10px;padding:14px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;font-size:14px}
+.sw strong{font:600 20px Fraunces,serif}
+.mix{display:flex;height:46px;border-radius:8px;overflow:hidden;font-size:14px;font-weight:600}
+.mix span{display:flex;align-items:center;padding:0 12px;white-space:nowrap}
+.fmt{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr) 70px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.beats{display:flex;height:30px;border-radius:6px;overflow:hidden;font-size:12px}
+.beats span{display:flex;align-items:center;padding:0 6px;white-space:nowrap;overflow:hidden;border-right:2px solid var(--bg)}
+@media(max-width:600px){.fmt{grid-template-columns:minmax(0,1fr) 60px}.fmt .beats{grid-column:1/-1;grid-row:2}}
+.arc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.arc div{border-top:6px solid var(--c);padding-top:8px;font-size:14px}
+.arc b{display:block;font-family:Fraunces,serif;font-size:17px}
+@media(max-width:700px){.arc{grid-template-columns:minmax(0,1fr)}}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+.flow span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+.flow i{color:var(--rot);font-style:normal}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;font-size:13.5px;line-height:1.5}
+.ask{background:var(--ink);color:var(--bg)}
+.ask h2,.ask h3{color:var(--bg)}
+.ask .panel{background:transparent;border-color:color-mix(in srgb,var(--bg) 30%,transparent)}
+.ask ol{margin:0;padding-left:20px}
+ul{margin:0;padding-left:20px}li{margin-bottom:6px}
+@media(prefers-reduced-motion:no-preference){.ph .lb i{animation:c 2.4s .3s both cubic-bezier(.16,1,.3,1)}@keyframes c{from{height:0}}.ph .hk b{animation:u 1.4s .6s both cubic-bezier(.16,1,.3,1)}@keyframes u{from{background-size:0 1.3cqw}}}
+</style>
+</head>
+<body>
+<header class="band wrap hero">
+  <div class="rand">
+    <h1>READCHARGE: Lies dich auf. Ein Account für beliebig viele Bücher.</h1>
+    <p class="lead" style="margin-top:14px">Phase 1 zur Freigabe. Doomscrolling saugt leer, READCHARGE lädt auf: jeden Tag eine Erkenntnis aus einem Buch, die man <u>weiterschicken will</u>. Fünf feste Anker machen jedes Video sofort erkennbar; fünf Regler geben jedem Buch seine eigene Welt.</p>
+  </div>
+  <div>
+    <div class="phones" id="phones"></div>
+    <p class="small" style="margin-top:10px">Gleiche Anker (Kicker mit Nummer, roter Ladebalken links, der sich über das Video füllt, Serif-Hook, Unterstreichung, Untertitel), drei Ressorts. Entwurf, noch nicht im Remotion-Template umgesetzt.</p>
+  </div>
+</header>
+<nav class="scroll"><a href="#idee">Idee</a><a href="#identitaet">Identität</a><a href="#ressorts">Ressorts</a><a href="#formate">Formate</a><a href="#strategie">Strategie</a><a href="#workflow">Workflow</a><a href="#struktur">Struktur</a><a href="#freigabe">Freigabe</a></nav>
+
+<section class="band" id="idee"><div class="wrap grid2">
+  <div class="rand">
+    <h2>Warum Menschen folgen, teilen und kaufen</h2>
+    <p>Positionierung: <strong>In 30 Sekunden schlauer, und ehrlich.</strong> Für neugierige Selbstverbesserer zwischen 22 und 45, die lieber verstehen als glauben. Gegenpol zu Hype-Accounts, Zitat-Wallpapern und KI-Zusammenfassungen vom Fließband.</p>
+    <p>Wie ein Magazin: eine Redaktion, mehrere Ressorts. Jedes Buch gehört zu einem Ressort und bringt dessen Farbwelt mit. Neue Genres kommen als neues Ressort dazu, ohne dass sich an bestehenden Kampagnen etwas ändert.</p>
+    <p class="small">Stimme: wie ein kluger Freund, nicht wie ein Guru. Zahlen nur mit Quelle. Kein „garantiert“, kein „passiv reich“.</p>
+  </div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Mechanismus</th><th>So nutzt ihn die Marke</th></tr></thead>
+    <tbody id="psy"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="identitaet" style="background:var(--card)"><div class="wrap">
+  <h2 class="rand">5 Anker bleiben, 5 Regler wechseln</h2>
+  <div class="grid2" style="margin-top:18px">
+    <div><h3>Dachmarke (nie verändern)</h3><table><tbody id="anker"></tbody></table></div>
+    <div><h3>Pro Buch frei</h3><table><tbody id="regler"></tbody></table>
+      <h3 style="margin-top:22px">Schrift und Farbe</h3>
+      <p><span style="font:600 22px Fraunces,serif">Fraunces</span> für Hook und Titel, <span style="font-weight:700">Inter</span> für Untertitel, <span style="font-family:'JetBrains Mono',monospace">JetBrains Mono</span> für Kicker und Zahlen. Alle frei lizenziert.</p>
+      <p>Papier <code>#F2EDE4</code>, Tinte <code>#141414</code>, Signalrot <code>#E5432D</code> nur als Ladebalken und Nummer. Pro Bild höchstens Rot plus ein Ressort-Akzent.</p>
+      <p class="small">Ohne Gesicht und ohne eigene Stimme: Text-first als Standard, eine feste KI-Markenstimme nur für Geschichten und Ads. Vertrauen kommt aus Quellen, echten Händen und Orten und konsequenten Serien.</p><p class="small">Gegen KI- und Stock-Ästhetik: Typografie als Hauptdarsteller, ein einmal gedrehtes Eigenmaterial-Kit (Hände, Notizen, Licht, 15–20 Handyclips), Stock nur kuratiert und gegradet, nie als erstes Bild.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="ressorts"><div class="wrap">
+  <h2 class="rand">Sechs Ressorts zum Start, jedes mit eigenem Genre-Kit</h2>
+  <p>Ein Kit legt Palette, Farblook, Bildwelt, Tabus, Musik, Formatgewichtung, Hook-Muster und rechtliche Pflichten fest. Ein neues Buch erbt alles und überschreibt nur, was es anders braucht.</p>
+  <div class="sw" id="sw" style="margin-top:16px"></div>
+</div></section>
+
+<section class="band" id="formate" style="background:var(--card)"><div class="wrap">
+  <h2 class="rand">Sechs Formate mit festem Ablauf</h2>
+  <p>Jede Leiste zeigt den Ablauf eines typischen Videos auf der Zeitachse. Welche Formate ein Buch bekommt, steuert das Genre-Kit: Trading lebt von Denkfehlern, Produktivität von Lektionen.</p>
+  <div id="fmt" style="margin-top:12px"></div>
+  <p class="small" style="margin-top:12px">Feste Serien mit Namen und Nummer („Denkfehler Nº 12“) schaffen Gewohnheit. Pro Video drei Hook-Varianten; ab 1.000 Followern mit Instagram-Trial-Reels testen.</p>
+</div></section>
+
+<section class="band" id="strategie"><div class="wrap">
+  <h2 class="rand">Mehrwert zuerst: 80 % geben, 20 % Buch</h2>
+  <div class="mix" style="margin:14px 0 6px"><span style="flex:50;background:#141414;color:#F2EDE4">50 % reiner Mehrwert</span><span style="flex:30;background:#8A857C;color:#fff">30 % Mehrwert mit Buchquelle</span><span style="flex:20;background:#E5432D;color:#fff">20 % Buch</span></div>
+  <p class="small">Bezahlte Ads laufen getrennt. Solange nur das Trading-Buch existiert: 60 % Geld, 40 % Brückenthemen (Entscheidungen, Disziplin, Gewohnheiten), damit der Account nicht zum Trading-Kanal wird.</p>
+  <div class="grid2" style="margin-top:22px">
+    <div><h3>Standardwoche</h3><div class="scroll"><table><thead><tr><th>Tag</th><th>Serie</th><th>Format</th></tr></thead><tbody id="woche"></tbody></table></div>
+      <p class="small" style="margin-top:8px">Start: 5 Reels pro Woche auf Instagram, TikTok und Shorts (ohne Wasserzeichen), Stories täglich, 1 Karussell.</p></div>
+    <div><h3>Launch-Bogen je Buch</h3><div class="arc" id="arc"></div>
+      <h3 style="margin-top:22px">Funnel</h3>
+      <div class="flow"><span>Video</span><i>→</i><span>Profil</span><i>→</i><span>Gumroad-Profil</span><i>→</i><span>Produktseite</span><i>→</i><span>Kauf</span></div>
+      <p style="margin-top:10px">Wichtigster Hebel der Dachmarke: <u>eigene E-Mail-Liste</u> über eine kostenlose Leseprobe als Gratis-Produkt auf Gumroad (Kommentar „KAPITEL“ → Link per DM). Jedes neue Buch geht an alle bisherigen Leser, auch genreübergreifend.</p></div>
+  </div>
+  <h3 style="margin-top:26px">Woran wir messen</h3>
+  <div class="scroll"><table><thead><tr><th>Kennzahl</th><th>Startziel</th><th>Was sie sagt</th></tr></thead><tbody id="kpi"></tbody></table></div>
+  <p class="small" style="margin-top:8px">Nach 10 Videos pro Format: schwächste Hook-Typen streichen, stärkste verdoppeln. Auswertung per <code>scripts/performance.py</code>.</p>
+</div></section>
+
+<section class="band" id="workflow" style="background:var(--card)"><div class="wrap grid2">
+  <div><h2 class="rand">Workflow pro Buch</h2><ol id="wfb"></ol></div>
+  <div><h2 class="rand">Workflow pro Video</h2><ol id="wfv"></ol></div>
+</div></section>
+
+<section class="band" id="struktur"><div class="wrap grid2">
+  <div><h2 class="rand">Ordnerstruktur im Repo</h2>
+    <p>Alles liegt unter <code>brands/ebook/</code> neben dem bestehenden Schnittstudio, das für beide Marken rendert. Vererbung: Dachmarke → Genre-Kit → Buch → Video.</p>
+    <p class="small">Systemtest: Testbuch und Testvideo angelegt und gerendert. Der Trading-Akzent erschien korrekt in Hook, Titel und Endcard. Dabei wurde ein abgeschnittener Langwort-Titel gefunden und behoben.</p>
+  </div>
+<pre class="scroll">brands/ebook/
+  brand.json      Dachmarke: Tokens, 5 Anker, CTAs
+  marke.md        Idee, Psychologie, Ressorts, Stimme
+  identitaet.md   Farbe, Typo, Layout, Bildsprache
+  formate.md      A–F, Serien, Hook-Baukasten
+  strategie.md    Mix, Rhythmus, Launch, Funnel, KPIs
+  workflow.md     pro Buch / pro Video / monatlich
+  genres/         trading, psychologie, persoenlichkeit,
+                  business, produktivitaet, gesundheit
+  books/_vorlage/ book.json, 01-buch … 06-plan,
+                  skripte/, videos/, performance.csv
+scripts/new_book.py · new_video.py · performance.py</pre>
+</div></section>
+
+<section class="band ask" id="freigabe"><div class="wrap">
+  <h2>Zur Freigabe</h2>
+  <div class="grid3" style="margin-top:14px">
+    <div class="panel"><h3>1. Name: READCHARGE</h3><p>YouTube-Handle frei, readcharge.com ohne Registereintrag, keine gleichnamige Marke gefunden. Instagram, TikTok und Gumroad bitte jetzt sichern, DPMA/EUIPO vor einer Markenanmeldung prüfen.</p></div>
+    <div class="panel"><h3>2. Gesicht und Stimme: entschieden</h3><p>Kein Gesicht, keine eigene Stimme. Standard ist text-first mit Musik; für Geschichten und Cinematic Ads eine feste, lizenzierte KI-Markenstimme, gekennzeichnet.</p></div>
+    <div class="panel"><h3>3. Verkaufsweg: Gumroad</h3><p>Gumroad-Profil als Link-Hub, Leseprobe als kostenloses Produkt (sammelt E-Mails), Rabattcode pro Plattform fürs Tracking, später Bündel je Ressort.</p></div>
+  </div>
+  <h3 style="margin-top:24px">Danach (Phase 2)</h3>
+  <ol><li>Remotion-Vorlage „READCHARGE“ bauen: Schriften, Ladebalken, Kicker-Nummer, Unterstreichung, Papier-Endcard mit Cover, Sound-Logo.</li>
+  <li>Trading-Buch als erster Test: Buchanalyse, Zielgruppe, YouTube/NoteGPT-Recherche zum Genre, Look, 20 Ideen, erste 4 Wochen Plan.</li>
+  <li>Erste 3 Videos produzieren und vollständig prüfen.</li></ol>
+  <p class="small" style="color:inherit;opacity:.7;margin-top:14px">Recht (kein Rechtsrat): Für Trading gilt das BaFin/ESMA-Finfluencer-Factsheet vom 9.1.2026, also keine Kurs- oder Renditeversprechen und Werbung kennzeichnen. Quellen der Recherche: knowledge/plattformen.md und knowledge/buchmarketing.md.</p>
+</div></section>
+
+<script>
+{
+const R=[
+ {n:"Geld",bg:"#0B0F14",ink:"#E8E6E1",a:"#3DDC97",p:34,k:"Nº 014 · GELD",h:["Du verlierst nicht wegen der ","Strategie","."],c:["deswegen",""],art:"chart"},
+ {n:"Kopf",bg:"#1E1A17",ink:"#F2EDE4",a:"#E9B44C",p:58,k:"Nº 015 · KOPF",h:["Dein Gehirn macht das ","jeden Tag","."],c:["und du ","merkst es nicht"],art:"window"},
+ {n:"Fokus",bg:"#FAFAF7",ink:"#141414",a:"#FFB800",p:82,k:"Nº 016 · FOKUS",h:["Mach heute nur diese ","3 Dinge","."],c:["",""],art:"grid"}];
+const art={
+ chart:a=>`<svg viewBox="0 0 90 160" preserveAspectRatio="none"><g opacity=".5">${Array.from({length:14},(_,i)=>{const x=8+i*5.6,o=96-Math.sin(i*.9)*8-i*1.2,c=o+(i%3?-5:6);return`<line x1="${x}" x2="${x}" y1="${Math.min(o,c)-4}" y2="${Math.max(o,c)+4}" stroke="${a}" stroke-width=".4"/><rect x="${x-1.6}" y="${Math.min(o,c)}" width="3.2" height="${Math.abs(o-c)+1}" fill="${c<o?a:'#FF4D4D'}"/>`}).join('')}</g></svg>`,
+ window:a=>`<svg viewBox="0 0 90 160" preserveAspectRatio="none"><defs><linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="${a}" stop-opacity=".35"/><stop offset="1" stop-color="${a}" stop-opacity="0"/></linearGradient></defs><polygon points="0,70 60,96 60,160 0,160" fill="url(#w)"/><circle cx="58" cy="118" r="17" fill="#000" opacity=".35"/></svg>`,
+ grid:a=>`<svg viewBox="0 0 90 160" preserveAspectRatio="none"><g stroke="#141414" stroke-opacity=".08" stroke-width=".3">${Array.from({length:18},(_,i)=>`<line x1="0" x2="90" y1="${i*9}" y2="${i*9}"/>`).join('')}</g><g font-family="Inter" font-size="4.6" fill="#141414">${["Mail-Fenster 9:00","Ein großer Block","Plan für morgen"].map((t,i)=>`<rect x="12" y="${90+i*12}" width="5" height="5" rx="1" fill="${i<2?a:'none'}" stroke="#141414" stroke-width=".4"/><text x="21" y="${94.4+i*12}">${t}</text>`).join('')}</g></svg>`};
+document.getElementById('phones').innerHTML=R.map(r=>`<div><div class="ph" style="background:${r.bg};color:${r.ink};--a:${r.a}">${art[r.art](r.a)}<div class="lb"><i style="height:${r.p}%"></i></div><div class="k">READCHARGE · ${r.k}</div><div class="hk">${r.h[0]}<b>${r.h[1]}</b>${r.h[2]}</div>${r.c[1]||r.c[0]?`<div class="cap">${r.c[0]}<i>${r.c[1]||''}</i></div>`:''}<div class="bar"><span>@readcharge</span><span>${r.n}</span></div></div><div class="phl">${r.n}</div></div>`).join('');
+const rows=(id,a)=>document.getElementById(id).innerHTML=a.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+rows('psy',[["Neugierlücke","Jeder Hook öffnet eine Frage, die erst am Ende schließt."],["Soziale Währung","Erkenntnisse, mit denen man klug wirkt, werden weitergeschickt. Sends zählen auf Instagram besonders bei Nicht-Followern."],["Reziprozität","Vier von fünf Posts geben, ohne zu fragen."],["Fortschritt","Der Ladebalken zeigt, wie viel noch kommt, und belohnt das Zu-Ende-Schauen: nach 30 Sekunden „geladen“."],["Wiedererkennung","Immer dieselben fünf Anker; nach wenigen Videos erkennt man den Account ohne Namen."],["Serien-Gewohnheit","„Denkfehler Nº 12“: man wartet auf die nächste Folge."],["Identität","Folgen heißt: Ich bin jemand, der Bücher liest und nachdenkt."]]);
+rows('anker',[["<strong>Ladebalken</strong>","6 px Rot am linken Rand, füllt sich über die Videolänge"],["<strong>Kicker</strong>","READCHARGE · Nº · RESSORT, laufende Nummer"],["<strong>Unterstreichung</strong>","Schlüsselwort live unterstrichen, einmal pro Video"],["<strong>Papier-Endcard</strong>","„100 % geladen“, Cover, ein Satz Nutzen, ein CTA"],["<strong>Sound-Logo</strong>","Seite blättert + Lade-Ton, 0,8 s"]]);
+rows('regler',[["Akzentfarbe","aus dem Ressort, z. B. Phosphor-Grün"],["Farblook","dark luxury, documentary, clean …"],["Bildwelt","Monitorlicht, Fensterlicht, Schreibtisch"],["Musik","Stimmung und Tempo aus dem Kit"],["Tempo","1–3,5 s pro Einstellung, Übergänge"]]);
+document.getElementById('sw').innerHTML=[["Geld","Trading & Finanzen","#0B0F14","#3DDC97","dark luxury, ruhig, präzise"],["Kopf","Psychologie","#1E1A17","#E9B44C","dokumentarisch, warm"],["Wachstum","Persönlichkeit","#F2EDE4","#D9822B","Morgenlicht, hoffnungsvoll"],["Arbeit","Business","#F4F4F2","#2D5BFF","klar, kontrastreich"],["Fokus","Produktivität","#FAFAF7","#FFB800","hell, schnell, befriedigend"],["Körper","Gesundheit & Wissen","#EEF3EF","#2E9E7A","natürlich, sauber, belegt"]].map(([n,t,bg,a,m])=>{const d=/^#0|^#1/.test(bg);return`<div style="background:${bg};color:${d?'#F2EDE4':'#141414'};border:1px solid var(--line)"><span style="display:block;height:6px;width:46px;background:${a};border-radius:3px"></span><div><strong>${n}</strong><br>${t}<br><span style="opacity:.7">${m}</span></div></div>`}).join('');
+const F=[["B","30-Sekunden-Lektion","20–35 s",[["Hook",1.5],["Warum du",3.5],["Idee in 3 Schritten",20],["Merksatz",3],["Endcard",3]]],["D","Denkfehler Nº","12–25 s",[["These",1],["Alltagsbeispiel",7],["Effekt + Mechanismus",8],["Send-Trigger",2],["Endcard",2.5]]],["C","Die Geschichte hinter …","30–45 s",[["Mitten drin",2],["Aufbau",14],["Wendepunkt",6],["Erkenntnis",5],["Endcard",3]]],["E","Problem → Lösung","20–35 s",[["Problem",1.5],["Kosten",5],["Lösung, sichtbar",15],["Ergebnis",3],["CTA",3]]],["A","Cinematic Book Ad","15–30 s",[["Bild + Hit",2],["Gefühl in 3–4 Bildern",11],["Versprechen",4],["Cover-Reveal",4],["CTA",3]]],["F","Direct Response Ad","15–25 s",[["Zielgruppe + Schmerz",2],["3 Dinge aus dem Buch",9],["Beweis",4],["Angebot",3],["CTA",3]]]];
+const shade=["#E5432D","#8A857C","#141414","#5f5a52","#c9c1b2"];
+document.getElementById('fmt').innerHTML=F.map(([c,n,l,b])=>{const t=b.reduce((s,x)=>s+x[1],0);return`<div class="fmt"><div><strong>${c}</strong> · ${n}</div><div class="beats">${b.map((x,i)=>`<span style="flex:${x[1]/t};background:${shade[i]};color:${i==4?'#141414':'#fff'}" title="${x[0]}">${x[0]}</span>`).join('')}</div><div class="small" style="white-space:nowrap;text-align:right">${l}</div></div>`}).join('');
+rows('woche',[["Mo","Denkfehler Nº","D"],["Di","30-Sekunden-Lektion","B"],["Mi","Die Geschichte hinter …","C"],["Do","30-Sekunden-Lektion","B / E"],["Fr","Problem → Lösung / Buch","E / A"],["So","Charge der Woche","Karussell + Story"]]);
+document.getElementById('arc').innerHTML=[["Woche −2","Problem säen, ohne Buch","#8A857C"],["Woche −1","Teaser, Cover-Countdown","#c9a14a"],["Launch","Cinematic Ad, Leseprobe per DM","#E5432D"],["Woche +1","Leserstimmen, Ads mit Top-Hooks","#5f5a52"],["Evergreen","1 Video pro Woche","#141414"]].map(([w,t,c])=>`<div style="--c:${c}"><b>${w}</b>${t}</div>`).join('');
+rows('kpi',[["Hook-Rate (angesehen vs. weggewischt)","≥ 70 %","Trägt die erste Sekunde?"],["Ø Wiedergabe","≥ 60 % der Länge","Hält die Dramaturgie?"],["Sends pro Reichweite","steigend","Wird es weitergeschickt?"],["Saves pro Reichweite","steigend","Echter Mehrwert?"],["Follows pro 1.000 Reichweite","≥ 3","Will man mehr davon?"],["Klicks, Leads, Verkäufe je Buch","wachsend","Verdient das System Geld?"]]);
+const li=(id,a)=>document.getElementById(id).innerHTML=a.map(x=>`<li>${x}</li>`).join('');
+li('wfb',["Buch anlegen (<code>new_book.py</code>), Genre-Kit wird geerbt","Buch lesen: 10 stärkste Erkenntnisse, USPs, Zitate","Zielgruppe in ihren eigenen Worten, Suchbegriffe","Genre-Recherche nur wenn neu (YouTube → NoteGPT, sonst Websuche)","Strategie: Kernbotschaft, Formatmix, Launch, Leseprobe","Visuelles Konzept + Lookbook → <strong>deine Freigabe</strong>","20–30 Ideen mit je 3 Hooks, 4-Wochen-Plan → <strong>deine Freigabe</strong>"]);
+li('wfv',["Idee wählen, Projekt anlegen (<code>new_video.py</code>)","Skript nach Beat-Sheet, 3 Hooks","Szenenplan: Bild, Text, Ton, Grund","Material: Eigenmaterial, kuratiert, Typo-Tafeln","Stimme, Musik, Sound","Schnitt, Animation, Grading, Untertitel","Render in 9:16 (+ Feed/YouTube)","QC vollständig ansehen, erst dann fertig","Nach 7 Tagen Zahlen in <code>performance.csv</code>"]);
+}
+</script>
+</body>
+</html>

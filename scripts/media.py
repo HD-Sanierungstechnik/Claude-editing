@@ -13,6 +13,13 @@ FORMATS = {
 }
 FPS = 30
 
+# Export-Presets (H.264, yuv420p, BT.709). Remotion rendert das Endbild mit diesen Werten.
+EXPORT = {
+    "social": {"crf": 17, "preset": "slow", "audio": "320k"},     # Reels/TikTok/YouTube: Plattform komprimiert neu
+    "master": {"crf": 12, "preset": "slower", "audio": "320k"},   # Archiv/Kunde, große Datei
+    "draft": {"crf": 23, "preset": "veryfast", "audio": "192k"},  # schnelle Vorschau
+}
+
 
 def run(cmd, **kw):
     print("$", " ".join(str(c) for c in cmd)[:400])
