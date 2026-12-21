@@ -15,7 +15,7 @@ export type ReelProps = {
   /** Wörter, die farbig hervorgehoben werden (klein geschrieben) */
   highlight: string[];
   hook: {text: string; durationSec: number} | null;
-  cta: {title: string; subtitle: string; durationSec: number} | null;
+  cta: {title: string; subtitle: string; durationSec: number; bookSec?: number; line?: string; offer?: string; lead?: string; bookVideo?: string; wordAt?: number; offerAt?: number; wide?: boolean} | null;
   brand: {primary: string; accent: string; textColor: string; logo: string | null; name: string; handle?: string; colors?: Record<string, string>};
   captions: {wordsPerChunk: number; position: number; fontSize?: number};
   labels?: Label[];
@@ -24,7 +24,7 @@ export type ReelProps = {
   /** Kinetische Titel / Bauchbinden: Zeit in Sekunden */
   titles?: Title[];
   /** 'readcharge' = Vorlage der E-Book-Dachmarke (Ladebalken, Kicker, Serif-Hook, Papier-Endcard) */
-  template?: 'default' | 'readcharge';
+  template?: 'default' | 'readcharge' | 'noir';
   /** Kicker oben links, z. B. "READCHARGE · Nº 014 · GELD" */
   kicker?: string | null;
   /** Wort im Hook, das live unterstrichen wird */

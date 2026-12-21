@@ -28,6 +28,14 @@ LOOKS = {
         "curves=master='0/0.02 0.3/0.2 0.7/0.66 1/0.95',"
         "vignette=angle=PI/4,noise=alls=3:allf=t"
     ),
+    # Nacht-Noir (Trading-Reels): tiefe Schwarzwerte, Teal-Schatten, neutrale Lichter,
+    # entsättigt, feines Luma-Korn (kein Farbrauschen, siehe projekt-learnings)
+    "noir": (
+        "colorbalance=rs=-0.07:gs=-0.01:bs=0.06:rm=-0.03:gm=0.0:bm=0.03:rh=0.02:gh=0.01:bh=-0.01,"
+        "eq=saturation=0.72:contrast=1.06,"
+        "curves=master='0/0.012 0.12/0.07 0.45/0.42 0.8/0.8 1/0.94',"
+        "vignette=angle=PI/4.2,noise=c0s=7:c0f=t+u"
+    ),
     # Hell, neutral, weich: Clean & Minimalistic
     "clean": (
         "eq=brightness=0.025:contrast=0.97:saturation=1.03,"

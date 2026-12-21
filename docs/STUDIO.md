@@ -47,6 +47,8 @@ Wissensbasis lesen → analyze.py (Material sichten) → brief.md (Konzept) → 
 
 **Vorlage READCHARGE (E-Book-Dachmarke):** `template: "readcharge"` (oder aus `brand.json`), `kicker` („READCHARGE · Nº 014 · GELD“), `underline` (Wort im Hook, wird live unterstrichen), `cover` (Bild fürs Buchcover auf der Endcard), `soundLogo` (z. B. `"chargelogo"`, liegt automatisch auf dem Start der Endcard). Ladebalken füllt sich über die Inhaltslänge; Endcard = Papier, „100 % geladen“, Titel, CTA-Button (`cta.title` = Satz/Buchtitel, `cta.subtitle` = Button). Code: `remotion/src/ReadCharge.tsx`.
 
+**Vorlage NOIR (Cinematic Dark Luxury):** `template: "noir"`, Look `noir`. `titles` = kleine zentrierte Zeilen Wort für Wort (`sub` = Wort in Akzentfarbe, `style: "center"` = größer). Ende: `cta.bookSec` (Buch-Reveal mit Licht-Sweep, `cta.line` darunter), danach CTA (`cta.subtitle` groß in Akzent, `cta.offer` darunter), `cover` = Buchcover, `kicker` = Kennzeichnung oben links. Code: `remotion/src/Noir.tsx`, Beispiel: `brands/ebook/books/traders-north-star/videos/2026-12-11-the-edge/`.
+
 **Titel:** `titles: [{"text", "sub", "from", "to", "style": "center|lower|kicker"}]` – Mask-Reveal, max. 3 Wörter.
 
 ## Ausgaben
