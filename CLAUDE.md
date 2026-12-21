@@ -20,11 +20,14 @@ Claude kopiert sie mit sprechendem Namen nach `input/raw/` (Typ per `ffprobe` pr
 - `studio/` – **Knowledge Studio**: Web-App (Next.js + SQLite + Claude API), die YouTube-Transkripte zu einer Wissensdatenbank über Videoschnitt verarbeitet. Start: `cd studio && npm ci && npm run build && npm start`. Details: `studio/README.md`, Plan: `studio/PLAN.md`.
 
 ## Ablauf pro Video
-0. Gibt es ein Vorbild-Video? Mit Skill `referenz-analyse` zerlegen und Erkenntnisse in den Brief übernehmen.
-1. Brief in `projects/<datum>-<thema>/brief.md`: Ziel, Zielgruppe, Plattform, Kernbotschaft, CTA.
-2. Rohmaterial sichten, beste Momente als Schnittliste notieren (Zeitstempel + Grund).
-3. Rohschnitt → Untertitel → Musik/SFX → Branding → Export.
-4. Vor dem Export die Checkliste unten durchgehen.
+0. Gibt es ein Vorbild-Video? Mit Skill `referenz-analyse` zerlegen und Erkenntnisse in den Brief übernehmen. **Wissensbasis lesen:** `knowledge/README.md` + passende Themen, `knowledge/quellen.md` (bekannte Quellen nicht neu recherchieren). Fehlt Wissen: gezielt recherchieren (YouTube/NoteGPT über den verbundenen Browser, sonst Websuche), kurzer Recherchebericht vor dem Schnitt.
+1. Brief in `projects/<datum>-<thema>/brief.md`: Ziel, Zielgruppe, Plattform, Kernbotschaft, CTA **und Konzept** (Idee, Dramaturgie, Look, Rhythmus, Übergänge).
+2. Material analysieren: `python3 scripts/analyze.py projects/<p>` → Kontaktbögen ansehen, Schnittliste (Zeitstempel + Grund).
+3. Look wählen (`scripts/lookbook.py`), `edit.json` schreiben, `build.py --draft`, dann `build.py --format all --qc`.
+4. QC-Bilder in `output/qc/<name>/` **ansehen** (Kontaktbogen, Übergänge, erster/letzter Frame, Ton) und die Checkliste unten durchgehen. Erst dann ist ein Video fertig.
+5. Neue Erkenntnisse in `knowledge/` (Thema + `projekt-learnings.md`, Quellen in `quellen.md`) eintragen.
+
+Vollständige Feld-Referenz für `edit.json` (Looks, Übergänge, Speed-Ramps, Zeitlupe, Kamerafahrten, Titel, Ton): `docs/STUDIO.md`.
 
 ## Werkzeuge (Hybrid: ffmpeg + Remotion)
 Einmalig: `pip install -r requirements.txt` und `cd remotion && npm ci`
@@ -41,8 +44,14 @@ Einmalig: `pip install -r requirements.txt` und `cd remotion && npm ci`
 | Anderes Format | `python3 scripts/build.py projects/<p> --format 4:5` |
 | Vorlage live ansehen | `cd remotion && npm run studio` |
 | Referenzvideo zerlegen | `rea-video decompose input/referenz/x.mp4 -o output/referenz/x --lang en` (Ablauf: Skill `referenz-analyse`) |
+| Material analysieren | `python3 scripts/analyze.py projects/<p> [clips]` |
+| Looks vergleichen | `python3 scripts/lookbook.py CLIP --at 2.0` |
+| Alle Formate + QC | `python3 scripts/build.py projects/<p> --format all --qc` |
+| Archivqualität | `python3 scripts/build.py projects/<p> --quality master` |
+| Nur QC | `python3 scripts/qc.py output/X.mp4 --format 9:16 --timeline projects/<p>/build/timeline_9x16.json` |
+| Lizenzfreie SFX / Musikbett | `python3 scripts/soundkit.py sfx` · `soundkit.py bed --len 15 --drop 6 --bpm 122` |
 
-`build.py` macht: Segmente schneiden + aufs Format bringen (`reframe`: `blur` = unscharfer Hintergrund, `crop` mit `focus`), Fotos mit langsamem Zoom, Musik geduckt unter Sprache, Soundeffekte, Lautheit −14 LUFS, Untertitel (Whisper, Deutsch), dann Remotion: Hook-Text oben, animierte Wort-Untertitel, Endcard mit pulsierendem CTA-Button.
+`build.py` macht: Segmente schneiden, Tempo/Speed-Ramp/Zeitlupe, aufs Format bringen (`reframe`: `blur` = unscharfer Hintergrund, `crop` mit `focus`), Push-in/Pull-out, Clip-Korrektur, Übergänge (xfade) mit Auto-SFX, Farblook, Fotos mit langsamem Zoom, Musik geduckt unter Sprache, Soundeffekte, Lautheit −14 LUFS, Untertitel (Whisper, Deutsch), dann Remotion: Hook-Text oben, animierte Wort-Untertitel, kinetische Titel, Endcard mit pulsierendem CTA-Button.
 
 - Steuerdatei: `projects/<p>/edit.json` (Beispiel mit allen Feldern in `projects/_vorlage/`).
 - Untertitel landen in `projects/<p>/words.json`. Fehler dort von Hand korrigieren, danach wird nicht neu erkannt (`--retranscribe` erzwingt es).
@@ -77,6 +86,8 @@ Export: H.264, 30 fps, AAC 48 kHz, Lautheit −14 LUFS (bei sehr spitzem Ton bis
 - Länge anpassen: `EditRecording` mit `targetDurationMs` = Videolänge, dann `DownloadRecordingEdit`.
 - Download: `DownloadRecording` / `DownloadSoundEffect` → nach `assets/music/` bzw. `assets/sfx/`, Track-ID im Projekt-Brief notieren (Lizenznachweis).
 - Keine Low-Quality-Vorschau-MP3s im fertigen Video verwenden.
+- Stand 2026-12-10: Der verbundene Epidemic-Account darf nicht herunterladen (FORBIDDEN). Bis das geklärt ist, `scripts/soundkit.py` (selbst erzeugt, lizenzfrei) nutzen und das im Brief vermerken.
+- Kein Sound gewünscht → `"audio": {"silent": true}` (Video ohne Tonspur).
 - Musik unter Sprache auf ca. −20 dB ducken.
 
 ## Export-Checkliste

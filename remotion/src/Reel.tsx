@@ -4,6 +4,7 @@ import {Captions} from './Captions';
 import {EndCard} from './EndCard';
 import {Hook} from './Hook';
 import {Labels} from './Labels';
+import {Titles} from './Titles';
 import {ReelProps} from './types';
 
 export const Reel: React.FC<ReelProps> = (props) => {
@@ -19,9 +20,16 @@ export const Reel: React.FC<ReelProps> = (props) => {
         <Captions {...props} hideBeforeSec={0} />
         <Labels labels={props.labels ?? []} brand={props.brand} captionY={props.captions.position} />
       </Sequence>
+      <Titles titles={props.titles ?? []} brand={props.brand} />
       {hook ? (
         <Sequence durationInFrames={hookFrames} layout="none">
-          <Hook text={hook.text} brand={props.brand} durationInFrames={hookFrames} />
+          <Hook
+            text={hook.text}
+            brand={props.brand}
+            durationInFrames={hookFrames}
+            top={props.layout?.hookTop}
+            size={props.layout?.hookSize}
+          />
         </Sequence>
       ) : null}
       {cta ? (
