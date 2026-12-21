@@ -17,6 +17,7 @@ Claude kopiert sie mit sprechendem Namen nach `input/raw/` (Typ per `ffprobe` pr
 - `assets/fonts/` – Schriften
 - `projects/<datum>-<thema>/` – ein Ordner pro Video: `brief.md`, Schnittliste, Untertitel
 - `output/` – fertige Exporte (nicht im Git)
+- `studio/` – **Knowledge Studio**: Web-App (Next.js + SQLite + Claude API), die YouTube-Transkripte zu einer Wissensdatenbank über Videoschnitt verarbeitet. Start: `cd studio && npm ci && npm run build && npm start`. Details: `studio/README.md`, Plan: `studio/PLAN.md`.
 
 ## Ablauf pro Video
 0. Gibt es ein Vorbild-Video? Mit Skill `referenz-analyse` zerlegen und Erkenntnisse in den Brief übernehmen.
