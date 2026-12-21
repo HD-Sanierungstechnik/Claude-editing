@@ -1,0 +1,77 @@
+{
+ "_info": "Vorlagen-Test READCHARGE (synthetisches Bild, handgesetzte Untertitel)",
+ "format": "9:16",
+ "reframe": "crop",
+ "template": "readcharge",
+ "brand": {
+  "file": "brands/ebook/brand.json",
+  "primary": "#0B0F14",
+  "accent": "#3DDC97"
+ },
+ "look": {
+  "name": "dark_luxury",
+  "strength": 0.4
+ },
+ "segments": [
+  {
+   "src": "input/raw/rc-demo-a.mp4",
+   "in": 0,
+   "out": 5.2,
+   "zoom": [
+    1.0,
+    1.06
+   ]
+  },
+  {
+   "src": "input/raw/rc-demo-b.mp4",
+   "in": 0,
+   "out": 5.0,
+   "transition": {
+    "type": "dip",
+    "dur": 0.3,
+    "sfx": null
+   }
+  }
+ ],
+ "music": {
+  "file": "assets/music/rc-demo-bed.wav",
+  "volume": 0.5,
+  "duck": false,
+  "fadeOut": 0.8
+ },
+ "audio": {
+  "silent": false,
+  "transitionSfx": false,
+  "originalVolume": 0
+ },
+ "sfx": [],
+ "kicker": "READCHARGE · Nº 001 · GELD",
+ "hook": {
+  "text": "Du verlierst nicht wegen der Strategie.",
+  "durationSec": 2.6
+ },
+ "underline": "Strategie",
+ "soundLogo": "chargelogo",
+ "highlight": [
+  "verlust",
+  "revenge"
+ ],
+ "captions": {
+  "enabled": true,
+  "wordsPerChunk": 2
+ },
+ "titles": [
+  {
+   "text": "Revenge Trading",
+   "sub": "Denkfehler Nº 1",
+   "from": 6.6,
+   "to": 9.4,
+   "style": "center"
+  }
+ ],
+ "cta": {
+  "title": "Lies dich jeden Tag auf.",
+  "subtitle": "Folgen",
+  "durationSec": 2.5
+ }
+}

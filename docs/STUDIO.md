@@ -45,6 +45,8 @@ Wissensbasis lesen → analyze.py (Material sichten) → brief.md (Konzept) → 
 - `voice.clean`: Hochpass, Entrauschen, Kompressor für Sprache.
 - `sfx`: `[{"file": "riser" | "assets/sfx/x.wav", "at": 3.1, "volume": 0.5}]`.
 
+**Vorlage READCHARGE (E-Book-Dachmarke):** `template: "readcharge"` (oder aus `brand.json`), `kicker` („READCHARGE · Nº 014 · GELD“), `underline` (Wort im Hook, wird live unterstrichen), `cover` (Bild fürs Buchcover auf der Endcard), `soundLogo` (z. B. `"chargelogo"`, liegt automatisch auf dem Start der Endcard). Ladebalken füllt sich über die Inhaltslänge; Endcard = Papier, „100 % geladen“, Titel, CTA-Button (`cta.title` = Satz/Buchtitel, `cta.subtitle` = Button). Code: `remotion/src/ReadCharge.tsx`.
+
 **Titel:** `titles: [{"text", "sub", "from", "to", "style": "center|lower|kicker"}]` – Mask-Reveal, max. 3 Wörter.
 
 ## Ausgaben

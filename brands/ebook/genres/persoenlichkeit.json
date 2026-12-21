@@ -1,0 +1,77 @@
+{
+ "id": "persoenlichkeit",
+ "ressort": "Wachstum",
+ "titel": "Persönlichkeitsentwicklung",
+ "stimmung": "Hoffnung ohne Kitsch. Morgenlicht, Ruhe, Klarheit, kleine Schritte.",
+ "palette": {
+  "bg": "#F2EDE4",
+  "ink": "#1D1B18",
+  "akzent": "#D9822B",
+  "akzent2": "#5E8C6A",
+  "neutral": "#A39E94"
+ },
+ "look": {
+  "name": "clean",
+  "strength": 0.4
+ },
+ "correct": {
+  "temp": 0.06,
+  "exposure": 0.02
+ },
+ "typo": {
+  "display": "Fraunces",
+  "zahlen": "JetBrains Mono"
+ },
+ "bildwelt": [
+  "Morgenlicht, Wege, Treppen, Hände",
+  "Notizbuch, Liste, Häkchen",
+  "Natur in Ruhe statt Gipfel-Pose"
+ ],
+ "vermeiden": [
+  "Gipfelkreuz mit ausgestreckten Armen",
+  "Hustle-Sprüche, Lamborghini-Motivation"
+ ],
+ "musik": {
+  "stimmung": "warm, hoffnungsvoll, akustisch",
+  "bpm": [
+   80,
+   105
+  ],
+  "suche": [
+   "hopeful acoustic",
+   "warm uplifting piano",
+   "gentle morning no vocals"
+  ]
+ },
+ "sfx": [
+  "Stift auf Papier",
+  "Vogel/Raumton",
+  "weicher Ding"
+ ],
+ "formate": {
+  "C": 0.3,
+  "B": 0.25,
+  "E": 0.2,
+  "D": 0.15,
+  "A": 0.05,
+  "F": 0.05
+ },
+ "hooks": [
+  "Ein Satz, der mein Jahr verändert hat.",
+  "Hör auf, dich zu motivieren. Mach das stattdessen:",
+  "Was du um 6 Uhr tust, entscheidet weniger als du denkst."
+ ],
+ "pflicht": [
+  "Konkrete Handlung statt leerer Motivation"
+ ],
+ "tempo": {
+  "schnitt_s": [
+   2.0,
+   3.5
+  ],
+  "uebergaenge": [
+   "cut",
+   "dissolve"
+  ]
+ }
+}
